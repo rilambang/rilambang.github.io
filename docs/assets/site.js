@@ -15,7 +15,13 @@ if (figs.length && !calm && 'IntersectionObserver' in window) {
     f.classList.add('armed')
     const b = f.querySelector('.fig__replay')
     b.hidden = false
-    b.addEventListener('click', () => play(f))
+    const v = f.querySelector('.fig__video[loop]') // a loop needs a way to stop it
+    if (v) {
+      b.textContent = 'Pause'
+      v.addEventListener('play', () => { b.textContent = 'Pause' })
+      v.addEventListener('pause', () => { b.textContent = 'Play' })
+    }
+    b.addEventListener('click', () => { if (!v) play(f); else if (v.paused) v.play().catch(() => {}); else v.pause() })
     io.observe(f)
   })
 }

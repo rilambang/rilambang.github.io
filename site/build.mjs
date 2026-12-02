@@ -65,7 +65,10 @@ function render(md, slug) {
       const id = l.slice(9).trim(), m = MOTION[id]
       if (!m) throw new Error(`${slug}: unknown motion "${id}"`)
       figs++
-      out.push(`<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="1440" height="500" poster="../assets/motion/${id}.jpg" preload="metadata" muted playsinline aria-label="${esc(m.alt)}"><source src="../assets/motion/${id}.mp4" type="video/mp4"></video></div>` +
+      // Medium's importer drops <video>, so a GIF rides along, hidden like the figure stills.
+      const gif = fs.existsSync(path.join(HERE, 'assets', 'motion', `${id}.gif`))
+        ? `<img class="fig__still" src="${SITE}/assets/motion/${id}.gif" alt="${esc(m.alt)}" width="720" height="250" loading="lazy" decoding="async">` : ''
+      out.push(`<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="1440" height="500" poster="../assets/motion/${id}.jpg" preload="metadata" muted playsinline${m.loop ? ' loop' : ''} aria-label="${esc(m.alt)}"><source src="../assets/motion/${id}.mp4" type="video/mp4"></video>${gif}</div>` +
         `<figcaption><span>${esc(m.cap)}</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>`)
       i++; continue
     }
