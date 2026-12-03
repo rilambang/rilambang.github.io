@@ -15,9 +15,11 @@ Push to `main` is the deploy — he decides when, and it goes live in about a mi
 
 ## Motions
 
-Motion graphics made with Remotion at 60 fps, playing in a loop, subtle, and explaining the
-whole of that post's learning to the viewer. Sources are in `motion/remotion/` (`kit.tsx` is
-shared); `sh motion/remotion/render.sh <id>` writes the mp4, jpg poster and Medium GIF to
+Motion graphics made with Remotion at 60 fps, playing in a loop and subtle. One scene per
+motion: never several scenes in one clip. Split them, put each beside the text it explains, and
+let a post's motions together explain the whole of its learning. Sources are in
+`motion/remotion/` (one file per post, listed in `index.tsx`; `kit.tsx` is shared);
+`sh motion/remotion/render.sh <id>` writes the mp4, jpg poster and Medium GIF to
 `site/assets/motion/`. Remotion only runs at render time and `node_modules` is never committed.
 Add the id to `MOTION` in `site/build.mjs` and use `::motion <id>`. Clips already published
 from `motion/compositions/` are left as they are.

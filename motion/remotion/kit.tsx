@@ -1,29 +1,34 @@
 // Shared drawing kit for the post motions. The rules: motion graphics, 60 fps, looping, subtle,
-// and one clip explains the whole of its post's learning.
-// 1080x720 with nothing under 32px, so it still reads at phone width.
+// ONE scene per clip. A post gets several motions, one idea each, that together explain it.
+// The diagram is on screen from the first frame; only what moves goes back to its start at the
+// end of the loop (see `back`), so there is no cut and no blank frame.
+// 1080x720 with nothing under 34px, so it still reads at phone width.
 import React from 'react'
-import { AbsoluteFill, Composition, Easing, interpolate, Sequence, useCurrentFrame } from 'remotion'
+import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion'
 
 export const FPS = 60
 export const BG = '#fcf2f4', INK = '#2b0e18', ACC = '#a31d47', MUT = '#6a4250', PALE = '#dcc3cb', HOT = '#f6d9e1'
 
-export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const
-// progress 0..1 between two moments of a scene, eased
+// progress 0..1 between two moments of the loop, eased
 export const seg = (p: number, a: number, b: number) =>
-  interpolate(p, [a, b], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) })
+  interpolate(p, [a, b], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) })
+// 1 for most of the loop, 0 again by its last frame
+export const back = (p: number) => 1 - seg(p, 0.9, 0.98)
+// appears at `a`, gone again before the loop restarts
+export const on = (p: number, a: number) => seg(p, a, a + 0.07) * back(p)
 
-export const T: React.FC<{ x: number; y: number; c?: string; s?: number; w?: number; o?: number; a?: 'start' | 'middle'; children: React.ReactNode }> =
-  ({ x, y, c = INK, s = 34, w = 500, o = 1, a = 'middle', children }) => (
-    <text x={x} y={y} textAnchor={a} fill={c} opacity={o} fontFamily="Inter, sans-serif" fontSize={s} fontWeight={w}>{children}</text>
+export const T: React.FC<{ x: number; y: number; c?: string; s?: number; w?: number; o?: number; children: React.ReactNode }> =
+  ({ x, y, c = INK, s = 38, w = 500, o = 1, children }) => (
+    <text x={x} y={y} textAnchor="middle" fill={c} opacity={o} fontFamily="Inter, sans-serif" fontSize={s} fontWeight={w}>{children}</text>
   )
 
-export const Box: React.FC<{ x: number; y: number; w: number; h: number; a: string; b?: string; tone?: string; hot?: number; dash?: boolean }> =
+export const Box: React.FC<{ x: number; y: number; w: number; h: number; a?: string; b?: string; tone?: string; hot?: number; dash?: boolean }> =
   ({ x, y, w, h, a, b, tone = INK, hot = 0, dash }) => (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={14} fill={BG} stroke={tone} strokeWidth={3} strokeDasharray={dash ? '10 8' : undefined} />
-      <rect x={x} y={y} width={w} height={h} rx={14} fill={HOT} stroke={ACC} strokeWidth={5} opacity={hot} />
-      <T x={x + w / 2} y={y + h / 2 + (b ? -8 : 12)}>{a}</T>
-      {b && <T x={x + w / 2} y={y + h / 2 + 34} c={MUT} s={32}>{b}</T>}
+      <rect x={x} y={y} width={w} height={h} rx={16} fill={BG} stroke={tone} strokeWidth={3} strokeDasharray={dash ? '10 8' : undefined} />
+      <rect x={x} y={y} width={w} height={h} rx={16} fill={HOT} stroke={ACC} strokeWidth={5} opacity={hot} />
+      {a && <T x={x + w / 2} y={y + h / 2 + (b ? -8 : 13)}>{a}</T>}
+      {b && <T x={x + w / 2} y={y + h / 2 + 38} c={MUT} s={34}>{b}</T>}
     </g>
   )
 
@@ -47,48 +52,18 @@ export const Mark: React.FC<{ x: number; y: number; ok: boolean; o: number }> = 
     fill="none" stroke={ok ? INK : ACC} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" opacity={o} />
 )
 
-export type Scene = { sec: number; title: string; draw: (p: number) => React.ReactNode }
+export type Motion = { id: string; sec: number; title: string; draw: (p: number) => React.ReactNode }
 
-export const recap = (lines: string[]): Scene => ({
-  sec: 5,
-  title: 'What I keep',
-  draw: (p) => lines.map((l, i) => {
-    const o = seg(p, 0.04 + i * 0.1, 0.14 + i * 0.1)
-    return (
-      <g key={l} opacity={o} transform={`translate(0 ${(1 - o) * 12})`}>
-        <rect x={60} y={150 + i * 130} width={960} height={104} rx={14} fill={BG} stroke={i ? INK : ACC} strokeWidth={3} />
-        <T x={540} y={214 + i * 130} s={36}>{l}</T>
-      </g>
-    )
-  }),
-})
-
-// Every scene fades in from the bare background and back out to it, so the last frame of the
-// loop and the first are the same empty sheet.
-const FADE = 0.4 * FPS
-const Play: React.FC<{ scene: Scene }> = ({ scene }) => {
+export const Clip: React.FC<{ m: Motion }> = ({ m }) => {
   const f = useCurrentFrame()
-  const n = Math.round(scene.sec * FPS)
-  const o = interpolate(f, [0, FADE, n - 1 - FADE, n - 1], [0, 1, 1, 0], clamp)
+  const { durationInFrames } = useVideoConfig()
   return (
-    <svg viewBox="0 0 1080 720" width={1080} height={720} opacity={o}>
-      <T x={540} y={82} s={46} w={700} c={ACC}>{scene.title}</T>
-      {scene.draw(f / (n - 1))}
-    </svg>
-  )
-}
-
-export const root = (id: string, scenes: Scene[]) => {
-  const frames = scenes.map((s) => Math.round(s.sec * FPS))
-  const total = frames.reduce((a, b) => a + b, 0)
-  const Clip: React.FC = () => (
     <AbsoluteFill style={{ background: BG }}>
-      {scenes.map((s, i) => (
-        <Sequence key={s.title} from={frames.slice(0, i).reduce((a, b) => a + b, 0)} durationInFrames={frames[i]}>
-          <Play scene={s} />
-        </Sequence>
-      ))}
+      <svg viewBox="0 0 1080 720" width={1080} height={720}>
+        <T x={540} y={82} s={46} w={700} c={ACC}>{m.title}</T>
+        {/* f / length, not length - 1: the frame after the last one is frame 0 */}
+        {m.draw(f / durationInFrames)}
+      </svg>
     </AbsoluteFill>
   )
-  return () => <Composition id={id} component={Clip} width={1080} height={720} fps={FPS} durationInFrames={total} />
 }

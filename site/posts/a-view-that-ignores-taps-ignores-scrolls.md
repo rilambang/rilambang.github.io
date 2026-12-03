@@ -7,8 +7,6 @@ This week I shipped a patch release for a box that wouldn't scroll. The box show
 
 The scrolling wasn't broken. Our own code had switched it off, with a setting that was meant to do something else.
 
-::motion touch-route
-
 ## The line that did two jobs
 
 Each row is a button. Tap anywhere on it and that option is selected. The trouble with putting a web view inside a button is that the web view is a real UIKit view with its own gesture recognisers, so it takes the touch first. You tap the text and nothing gets selected.
@@ -24,6 +22,8 @@ Now the touch goes straight past the web view and lands on the button. Tapping t
 
 But hit testing doesn't know about taps. It answers a question that comes before any gesture exists: which view does this touch belong to? If the answer is "not this one", the view doesn't get the tap, and it doesn't get the drag, the long press or the pinch either. The intention was "let taps through". What the code said was "this view can't be touched".
 
+::motion taps-off
+
 ## Why it's easy to miss
 
 It's a bug that needs the right content. With a short option there's nothing to scroll, so a view that can't scroll and a view that doesn't need to look the same. You need an option taller than the box before the two come apart.
@@ -38,11 +38,13 @@ There are ways to keep both. You can leave hit testing on and add a tap recognis
 
 The change I shipped goes the other way. The web view owns its touches again, all of them. The row still has a radio circle next to the content, and the circle still selects the option. The diff is mostly deletions.
 
-::fig touch-table
+::motion touches-back
 
 Something was lost. Tapping on the content itself used to select, and now that touch belongs to the web view. I think that's the right way round. A missing shortcut costs someone a slightly more careful tap on a control that's plainly there. Missing content has no workaround at all, because you can't choose well between options you can't read.
 
 That comparison is the one I'd use again. When two gestures want the same area, ask what happens to a person who loses each one. If one of them has another route and the other doesn't, the one without a route wins.
+
+::motion which-gesture
 
 ## A fixed height is a promise to scroll
 
@@ -57,6 +59,8 @@ I now read `.allowsHitTesting(false)` as a claim about the content: there is not
 The check is cheap, which is the annoying part. Put one option in the list that's three times taller than the box, and try to read the last line. It takes less time than opening the simulator.
 
 It has to be a person or a UI test that drags, though. A test that renders the view and compares the picture will pass, for the reason above. The assertion that matters is that the last line can be brought on screen.
+
+::motion drag-to-end
 
 ## What I would keep
 
