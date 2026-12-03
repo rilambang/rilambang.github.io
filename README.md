@@ -13,6 +13,15 @@ npm run check:deploy   # before a release: fails unless committed docs/ matches 
 
 Push to `main` is the deploy — he decides when, and it goes live in about a minute.
 
+## Motions
+
+Motion graphics made with Remotion at 60 fps, playing in a loop, subtle, and explaining the
+whole of that post's learning to the viewer. Sources are in `motion/remotion/` (`kit.tsx` is
+shared); `sh motion/remotion/render.sh <id>` writes the mp4, jpg poster and Medium GIF to
+`site/assets/motion/`. Remotion only runs at render time and `node_modules` is never committed.
+Add the id to `MOTION` in `site/build.mjs` and use `::motion <id>`. Clips already published
+from `motion/compositions/` are left as they are.
+
 ## Medium cross-post
 
 "Write it on my site, it's on Medium too" is a manual two-step, not an automation.

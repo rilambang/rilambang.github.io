@@ -15,18 +15,23 @@ const ORDER = ['kiosk-and-assessment-apps', 'splitting-an-app-into-local-package
   'four-gates-that-certified-nothing', 'mvvm-to-viper-part-one', 'mvvm-to-viper-part-two', 'mvvm-to-viper-part-three',
   'exam-mode-one-screen-earlier', 'what-a-year-of-ai-native-ios-still-cant-prove', 'an-audit-week-on-a-shipping-ios-app',
   'one-sign-in-across-app-and-web', 'every-way-out-of-an-exam', 'the-release-that-only-changed-its-words',
-  'let-the-pipeline-say-it-out-loud']
+  'let-the-pipeline-say-it-out-loud', 'one-phone-two-names', 'the-sheet-that-measured-itself',
+  'a-view-that-ignores-taps-ignores-scrolls']
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-// Motion figures: HyperFrames renders (motion/) written to site/assets/motion/<id>.mp4,
-// with the finished frame beside it as the poster, so no-JS and reduced-motion readers
-// get the same drawing the animated SVG figures fall back to.
+// Motion figures. New ones: Remotion (motion/remotion/), motion graphics at 60 fps, looping,
+// subtle, one clip explaining the whole of its post's learning; the poster is the clip's recap,
+// which is what no-JS and reduced-motion readers get. The entries without loop/w/h are older
+// 1440x500 HyperFrames renders and stay as published. Both live in site/assets/motion/<id>.mp4.
 const MOTION = {
   handoff: { alt: 'A web sign-in hands off to the app, the account syncs under a success tick, and then the same student goes straight in while a different student lands on Login.', cap: 'The tick is the promise. The profile decides which door opens.' },
   doors: { alt: 'Four ways out of an exam: submit, the timer, an exit, and a paper the server closed.', cap: 'Four doors out. Leaving through one cancels what the others left behind.' },
   release: { alt: 'A lock file where one version moves on words alone, five reference frames re-recorded, and a build number stepping from 1 to 3.', cap: 'A wording change is a release event: one tag, five frames, a new build number.' },
   pipeline: { alt: 'A commit and a tag both end at one Discord card that carries the tester link, the release page and a mention.', cap: 'The job that ships is the job that says it shipped.' },
+  'device-names': { loop: true, w: 1080, h: 720, alt: 'One phone sends its name twice. With two functions the server holds iPhone 13 and iPhone, iOS 17.6, two devices; with one function, one device. Two later payloads copy the stored value. A name table turns iPhone18,4 into iPhone Air, not iPhone 17 Air, and sends an unknown identifier as it is. Recap: one fact, one function; compare payloads; fill tables from a vendor file; on a miss send the raw value.', cap: 'Same phone, same person. The only thing that differs is which function was asked.' },
+  'sheet-loop': { loop: true, w: 1080, h: 720, alt: 'A scroll view reports a height, the sheet resizes and the content lays out again, round and round, from an enormous first value. Then the system picks the height and the content scrolls; short text leaves white space; the build and tests pass but the iOS 18 crash was never reproduced, so the commit says Not verified. Recap: one side owns the size; a hiding seed is a warning; write the cost down; say what you could not reproduce.', cap: 'A circle, then one arrow, and what that cost.' },
+  'touch-route': { loop: true, w: 1080, h: 720, alt: 'With touches off, a tap falls through to the row and selects, but a drag falls through too and the last line is out of reach. With touches on, the drag reaches the last line and only the radio circle selects. Tapping to select has another route, scrolling has none. A screenshot of both looks the same; dragging to the end tells them apart. Recap of those four points.', cap: 'Turning off touches turns off all of them, the drag included.' },
 }
 
 // ── markdown subset: ## h2, paragraphs, - lists, > quotes, ``` code, ::fig id ─────────
@@ -67,8 +72,8 @@ function render(md, slug) {
       figs++
       // Medium's importer drops <video>, so a GIF rides along, hidden like the figure stills.
       const gif = fs.existsSync(path.join(HERE, 'assets', 'motion', `${id}.gif`))
-        ? `<img class="fig__still" src="${SITE}/assets/motion/${id}.gif" alt="${esc(m.alt)}" width="720" height="250" loading="lazy" decoding="async">` : ''
-      out.push(`<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="1440" height="500" poster="../assets/motion/${id}.jpg" preload="metadata" muted playsinline${m.loop ? ' loop' : ''} aria-label="${esc(m.alt)}"><source src="../assets/motion/${id}.mp4" type="video/mp4"></video>${gif}</div>` +
+        ? `<img class="fig__still" src="${SITE}/assets/motion/${id}.gif" alt="${esc(m.alt)}" width="720" height="${Math.round(720 * (m.h || 500) / (m.w || 1440))}" loading="lazy" decoding="async">` : ''
+      out.push(`<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="${m.w || 1440}" height="${m.h || 500}" poster="../assets/motion/${id}.jpg" preload="metadata" muted playsinline${m.loop ? ' loop' : ''} aria-label="${esc(m.alt)}"><source src="../assets/motion/${id}.mp4" type="video/mp4"></video>${gif}</div>` +
         `<figcaption><span>${esc(m.cap)}</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>`)
       i++; continue
     }

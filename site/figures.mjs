@@ -559,5 +559,49 @@ export const figures = {
     })
     g.text(330, 258, 'parse: [] — a pasted @everyone cannot ping the channel', { t: 2.3, a: 'middle', sm: true, tone: 'mut', cls: 'fade' })
   }),
+
+  // ── the-sheet-that-measured-itself ──────────────────────────────────────
+  'sheet-trade': () => make(240, 'What changed when the sheet stopped measuring itself: the system sets the height, there is no seed value, and short text leaves white space.', 'Two things deleted, one cost accepted.', (g) => {
+    claims(g, [
+      ['The content sets the height', 'the system does'],
+      ['A huge seed hides frame one', 'nothing to hide'],
+      ['No white space, ever', 'some, under short text'],
+    ], 56, 62)
+  }),
+  'sheet-evidence': () => make(270, 'What I could check about the sheet fix: it builds on a device and the suite renders the sheet, but the crash was never reproduced on iOS 18.', 'Two ticks and a cross, and the cross goes in the commit message.', (g) => {
+    ;[['The app builds on a real iPhone', true], ['The package tests render the sheet', true], ['The iOS 18 crash, reproduced and then gone', false]].forEach(([l, ok], i) => {
+      const y = 30 + i * 72, t = 0.3 + i * 0.7
+      g.box(30, y, 540, 54, l, { t, tone: ok ? '' : 'ink' })
+      ok ? g.tick(646, y + 27, { t: t + 0.45 }) : g.cross(644, y + 27, 10, { t: t + 0.45 })
+    })
+  }),
+
+  // ── a-view-that-ignores-taps-ignores-scrolls ────────────────────────────
+  'touch-table': () => make(290, 'Three gestures before and after the fix: a tap on the content used to select and now stays in the web view, a drag on the content now scrolls, and a tap on the radio circle selects in both.', 'One shortcut given up, one gesture given back.', (g) => {
+    g.text(345, 30, 'Touches off', { t: 0, a: 'middle', tone: 'mut', sm: true })
+    g.text(580, 30, 'Touches on', { t: 0, a: 'middle', tone: 'ink', sm: true })
+    ;[['Tap the content', 'selects the option', 'stays in the web view'], ['Drag the content', 'nothing moves', 'scrolls'], ['Tap the radio', 'selects the option', 'selects the option']].forEach(([a, b, c], i) => {
+      const y = 48 + i * 76, t = 0.3 + i * 0.8
+      g.text(30, y + 32, a, { t, cls: 'fade' })
+      g.box(245, y, 200, 52, b, { t: t + 0.2, tone: i === 1 ? 'ink' : '' })
+      g.ln(445, y + 26, 480, y + 26, { t: t + 0.4, d: 0.25, tone: 'mut', head: true })
+      g.box(480, y, 200, 52, c, { t: t + 0.6 })
+    })
+  }),
+
+  // ── one-phone-two-names ─────────────────────────────────────────────────
+  'device-lookup': () => make(260, 'A hardware identifier looked up in a table: a known one becomes a model name, an unknown one is sent as it is.', 'A raw identifier is ugly and true. A guess is neither.', (g) => {
+    g.text(130, 26, 'identifier', { t: 0, a: 'middle', tone: 'mut', sm: true })
+    g.text(590, 26, 'what the server gets', { t: 0, a: 'middle', tone: 'mut', sm: true })
+    g.box(285, 40, 150, 170, 'Name table', { t: 0.2 })
+    ;[['iPhone18,4', 'iPhone Air', ''], ['no row yet', 'the raw identifier', 'ink']].forEach(([a, b, tone], i) => {
+      const y = 50 + i * 94, t = 0.6 + i * 1.3
+      g.box(30, y, 200, 54, a, { t, tone })
+      g.ln(230, y + 27, 285, y + 27, { t: t + 0.3, d: 0.3, tone: 'mut', head: true })
+      g.ln(435, y + 27, 490, y + 27, { t: t + 0.7, d: 0.3, tone: 'mut', head: true })
+      g.box(490, y, 200, 54, b, { t: t + 1.0, tone })
+    })
+    g.text(360, 244, 'Rows come from a file Apple ships, not from memory.', { t: 3.4, a: 'middle', tone: 'mut', sm: true })
+  }),
 }
 export { W }
