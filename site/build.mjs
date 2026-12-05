@@ -49,7 +49,10 @@ const MOTION = {
 
 // Post screenshots: the running product, cropped to the part the text talks about and
 // checked for personal data. Files live in site/assets/posts/; caption and alt here.
-const SHOTS = {}
+const SHOTS = {
+  // Drawn, not captured: scripts/mockups/need-actions.html renders this with invented rows.
+  'need-actions-mock': { file: 'need-actions-mock.png', w: 1440, h: 780, alt: 'A drawn mock-up of the Need Actions screen: counters for open issues, a search box, and seven sample school rows, each with a problem tag, an institution, a region and PIC, a sheet row number and buttons to fix it.', cap: 'Ilustrasi antarmuka dengan data contoh, bukan data pelanggan.' },
+}
 
 // ── markdown subset: ## h2, paragraphs, - lists, > quotes, ``` code, ::fig id ─────────
 const inline = (s) => {

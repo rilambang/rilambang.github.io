@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Illustration, not a capture: the Need Actions screen redrawn by hand with invented
+     rows. Every school, NPSN, PIC name and count below is fictional. Render:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
+       --screenshot=site/assets/posts/need-actions-mock.png --window-size=1440,780 \
+       --force-device-scale-factor=2 --hide-scrollbars scripts/mockups/need-actions.html -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 780px; overflow: hidden; }
+  body {
+    background: #f8fafc;
+    color: #0f172a;
+    font: 400 14px/1.4 -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+  }
+  /* ── sidebar ── */
+  .side { width: 240px; flex: none; background: #fff; border-right: 1px solid #e9edf2; padding: 14px 14px 0; }
+  .side__label { font: 500 11px/1 -apple-system, Helvetica, Arial, sans-serif; letter-spacing: .09em; color: #94a3b8; padding: 0 8px 14px; }
+  .nav { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 10px; border-radius: 10px; color: #475569; font-size: 15px; }
+  .nav + .nav { margin-top: 2px; }
+  .nav svg { flex: none; }
+  .nav--on { background: #eaf1fe; color: #1d4ed8; }
+  .nav--on .badge { margin-left: auto; }
+  .badge { font: 700 11px/1 Helvetica, Arial, sans-serif; color: #92400e; background: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 3px 6px; }
+  /* ── main ── */
+  .main { flex: 1; padding: 14px 36px 0 34px; position: relative; }
+  h1 { font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+  .sub { margin-top: 3px; font-size: 15px; color: #64748b; }
+  .pill { position: absolute; top: 28px; right: 38px; background: #fff4e5; color: #b45309; font: 700 13px/1 Helvetica, Arial, sans-serif; padding: 9px 13px; border-radius: 8px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 18px; }
+  .card { background: #fff; border: 1px solid #e8ecf1; border-radius: 12px; padding: 14px 18px; height: 76px; }
+  .card--half { width: 264px; margin-top: 12px; }
+  .card__k { font-size: 13px; color: #64748b; }
+  .card__v { margin-top: 8px; font-size: 28px; line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+  .search { display: flex; align-items: center; gap: 10px; width: 380px; height: 38px; margin-top: 16px; padding: 0 14px; background: #fff; border: 1px solid #e8ecf1; border-radius: 10px; color: #9ca3af; font-size: 14px; }
+  /* ── table ── */
+  table { width: 100%; margin-top: 20px; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  thead th { background: #2563eb; color: #fff; font: 500 14px/1 -apple-system, Helvetica, Arial, sans-serif; text-align: left; padding: 14px 8px; }
+  thead th:first-child { padding-left: 16px; border-radius: 10px 0 0 0; }
+  thead th:last-child { border-radius: 0 10px 0 0; }
+  tbody td { background: #fff; border-bottom: 1px solid #eef1f5; padding: 10px 8px; height: 64px; vertical-align: middle; white-space: nowrap; }
+  tbody td:first-child { padding-left: 16px; }
+  tbody tr:last-child td { border-bottom: none; }
+  .tag { display: inline-block; font: 600 12px/1 Helvetica, Arial, sans-serif; color: #b3244d; background: #fce8ed; border-radius: 5px; padding: 5px 8px; }
+  .note { margin-top: 5px; font-size: 13px; line-height: 1.2; color: #94a3b8; }
+  .school { font: 600 13px/1.25 -apple-system, Helvetica, Arial, sans-serif; letter-spacing: .01em; }
+  .region { font-size: 13px; color: #475569; letter-spacing: .01em; }
+  .row-n { font-size: 13px; color: #64748b; }
+  .act { display: flex; align-items: center; gap: 10px; }
+  .field { width: 112px; height: 29px; padding: 0 10px; font-size: 12px; color: #9ca3af; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; }
+  .btn { height: 29px; padding: 0 12px; font: 600 12px/1 Helvetica, Arial, sans-serif; border: none; border-radius: 6px; white-space: nowrap; }
+  .btn--go { background: #2563eb; color: #fff; }
+  .btn--no { background: #fff; color: #475569; border: 1px solid #e5e7eb; }
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="side__label">MENU UTAMA</div>
+  <div class="nav"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 11V6M6 11V3M10 11V7M14 11V5"/></svg>Ringkasan Eksekutif</div>
+  <div class="nav"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="8" cy="4" rx="6" ry="2.2"/><path d="M2 4v4c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V4M2 8v4c0 1.2 2.7 2.2 6 2.2s6-1 6-2.2V8"/></svg>Database Institusi</div>
+  <div class="nav"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l6 3-6 3-6-3 6-3z"/><path d="M2 8l6 3 6-3M2 11l6 3 6-3"/></svg>Adopsi Institusi</div>
+  <div class="nav nav--on"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2L15 14H1L8 2z" stroke-linejoin="round"/><path d="M8 6.5v3.2M8 11.6v.6"/></svg>Need Actions<span class="badge">999+</span></div>
+</aside>
+
+<main class="main">
+  <h1>Need Actions</h1>
+  <p class="sub">Data dari sheet yang perlu dibereskan. Setiap tindakan dicatat siapa, kapan dan apa hasilnya.</p>
+  <div class="pill">3.180 masalah terbuka</div>
+
+  <div class="cards">
+    <div class="card"><div class="card__k">Semua</div><div class="card__v">3.180</div></div>
+    <div class="card"><div class="card__k">Tanpa NPSN</div><div class="card__v">42</div></div>
+    <div class="card"><div class="card__k">NPSN tidak valid</div><div class="card__v">96</div></div>
+    <div class="card"><div class="card__k">Duplikat</div><div class="card__v">187</div></div>
+  </div>
+  <div class="card card--half"><div class="card__k">Field kosong</div><div class="card__v">2.855</div></div>
+
+  <div class="search"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6L14 14"/></svg>Cari nama institusi…</div>
+
+  <table>
+    <colgroup><col style="width:168px"><col style="width:300px"><col style="width:206px"><col style="width:104px"><col></colgroup>
+    <thead><tr><th>Masalah</th><th>Institusi</th><th>Witel / PIC</th><th>Baris</th><th>Tindakan</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="tag">Tanpa NPSN</span><div class="note">NPSN kosong di sheet</div></td>
+        <td><div class="school">SD NEGERI 2 CIBIRU</div><div class="note">Belum ada NPSN</div></td>
+        <td><div class="region">SUMBAGTENG</div><div class="note">PIC Rani Kusuma</div></td>
+        <td><div class="row-n">10231</div></td>
+        <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
+      </tr>
+      <tr>
+        <td><span class="tag">NPSN tidak valid</span><div class="note">Format tidak cocok</div></td>
+        <td><div class="school">SMP NEGERI 5 KARAWANG BARAT</div><div class="note">2021-1407</div></td>
+        <td><div class="region">JABAR</div><div class="note">PIC Dewi Anggraeni</div></td>
+        <td><div class="row-n">10232</div></td>
+        <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
+      </tr>
+      <tr>
+        <td><span class="tag">Duplikat</span><div class="note">Nama mirip baris lain</div></td>
+        <td><div class="school">SMK BINA KARYA TAMBUN (2)</div><div class="note">Baris 10233 dan 10261</div></td>
+        <td><div class="region">JABAR</div><div class="note">PIC —</div></td>
+        <td><div class="row-n">10233</div></td>
+        <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
+      </tr>
+      <tr>
+        <td><span class="tag">Field kosong</span><div class="note">Witel belum diisi</div></td>
+        <td><div class="school">MI AL-HIDAYAH SUKAMAJU</div><div class="note">NPSN 20246603</div></td>
+        <td><div class="region">BANTEN</div><div class="note">PIC Bagas Nugroho</div></td>
+        <td><div class="row-n">10234</div></td>
+        <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
+      </tr>
+      <tr>
+        <td><span class="tag">Tanpa NPSN</span><div class="note">NPSN kosong di sheet</div></td>
+        <td><div class="school">SD NEGERI 4 SUMBERJAYA</div><div class="note">Belum ada NPSN</div></td>
+        <td><div class="region">SUMBAGTENG</div><div class="note">PIC Yusuf Hidayat</div></td>
+        <td><div class="row-n">10235</div></td>
+        <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
+      </tr>
+      <tr>
+        <td><span class="tag">NPSN tidak valid</span><div class="note">Format tidak cocok</div></td>
+        <td><div class="school">MA YASPI PADALARANG</div><div class="note">2021144</div></td>
+        <td><div class="region">JABAR</div><div class="note">PIC Sinta Marlina</div></td>
+        <td><div class="row-n">10236</div></td>
+        <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
+      </tr>
+      <tr>
+        <td><span class="tag">Duplikat</span><div class="note">Nama mirip baris lain</div></td>
+        <td><div class="school">SD IT AR-RAHMAN CIMAHI (2)</div><div class="note">Baris 10237 dan 10258</div></td>
+        <td><div class="region">JABAR</div><div class="note">PIC Taufik Rahman</div></td>
+        <td><div class="row-n">10237</div></td>
+        <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
