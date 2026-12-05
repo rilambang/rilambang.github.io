@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Half a day to build, a week to listen</title>
+<meta name="description" content="My ops team asked for a dashboard to replace a BI report and a 24,000-row spreadsheet they maintained by hand. The first version took half a day. Proving the copy was true, showing the bad data, and getting a 24,000-row page down to 13 KB took the rest of the week.">
+<meta name="author" content="Muhammad Ilham Rilambang">
+<link rel="canonical" href="https://rilambang.github.io/blog/half-a-day-to-build-a-week-to-listen.html">
+<meta name="theme-color" content="#f9eff2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f0914" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Half a day to build, a week to listen">
+<meta property="og:description" content="My ops team asked for a dashboard to replace a BI report and a 24,000-row spreadsheet they maintained by hand. The first version took half a day. Proving the copy was true, showing the bad data, and getting a 24,000-row page down to 13 KB took the rest of the week.">
+<meta property="og:url" content="https://rilambang.github.io/blog/half-a-day-to-build-a-week-to-listen.html">
+<meta property="og:image" content="https://rilambang.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="me" href="https://github.com/rilambang"><link rel="me" href="https://x.com/rilambang">
+<link rel="alternate" type="application/rss+xml" title="Writing" href="https://rilambang.github.io/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a1c3a'/><circle cx='16' cy='16' r='7' fill='%23ffd9e2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="top__name" href="../">Muhammad Ilham Rilambang</a>
+<nav aria-label="Main"><a href="../#work">Work</a><a href="../blog/">Writing</a><a href="../#path">Path</a><a href="../#contact">Contact</a></nav></header>
+<div class="progress" aria-hidden="true"></div><main id="main"><article class="post">
+<header class="post__head"><p class="post__tag">Tooling</p><h1>Half a day to build, a week to listen</h1><p class="post__sum">My ops team asked for a dashboard to replace a BI report and a 24,000-row spreadsheet they maintained by hand. The first version took half a day. Proving the copy was true, showing the bad data, and getting a 24,000-row page down to 13 KB took the rest of the week.</p><p class="post__meta">6 min read</p></header>
+<p>My ops team asked me for a dashboard. What they had was a BI report, a set of charts somebody rebuilt when they had time, and a spreadsheet with about 24,000 rows in it that they maintained by hand. Every follow-up was a new row. The current state of a school was whatever the newest row said, read by a person.</p>
+<p>The sheet was not the problem. It was doing a database's job with a spreadsheet's tools.</p>
+<p>The first version took half a day: the sheet imported once into Postgres, a Next.js app deployed to a host, sign-in for the 17 people who already had access to the sheet. Nothing runs on my Mac, and nothing needs to. I'm an iOS engineer. I had never shipped a Next.js app before, and I don't think that's the interesting part of this story.</p>
+<h2>Prove the copy before you build on it</h2>
+<p>The first thing I built was not a screen. It was a comparison.</p>
+<p>The import kept a copy of every non-empty row: 24,194 of them. Both sides then computed a hash set from the same fields — NPSN, date, stage, category, portal status, PIC and source. The result was 24,141 follow-up rows on the sheet and 24,141 in the app, zero rows only in the sheet, zero only in the app. Read back afterwards, none of the 24,194 source rows had changed in any of the 13 stored fields. Revenue outlook and target matched to the rupiah.</p>
+<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="1080" height="720" poster="../assets/motion/parity.jpg" preload="metadata" muted playsinline loop aria-label="Two columns of rows, the sheet and the app, are hashed against each other. Every pair matches, and the difference counters stay at zero."><source src="../assets/motion/parity.mp4" type="video/mp4"></video><img class="fig__still" src="https://rilambang.github.io/assets/motion/parity.gif" alt="Two columns of rows, the sheet and the app, are hashed against each other. Every pair matches, and the difference counters stay at zero." width="720" height="480" loading="lazy" decoding="async"></div><figcaption><span>Two copies, one hash each. The zero is the whole point.</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>
+<p>Only after that did the screens matter. Before it, every number the app drew was a guess with good typography. What parity bought me was not confidence. It was a split: when someone says a number is wrong, the question becomes &quot;is the data wrong or is the view wrong&quot;, and the first half is already answered.</p>
+<h2>Show the mess</h2>
+<p>The sheet had rows that could not become institutions, and no chart could show you that. So the first screen I insisted on lists the problems.</p>
+<p>Today it holds 53 rows with a school name and no NPSN, 118 NPSN that fail the format check, 234 rows that look like duplicates and 24,207 rows missing a field. That is 24,612 open issues, and each one has a button and a record of who dealt with it.</p>
+<figure class="fig fig--shot"><div class="fig__frame"><img class="fig__shot" src="https://rilambang.github.io/assets/posts/need-actions.png" alt="The Need Actions screen, with 24,612 open issues: 53 rows with no NPSN, 118 invalid NPSN, 234 duplicates and 24,207 rows missing a field, above a list of schools to fix." width="1440" height="780" loading="lazy" decoding="async"></div><figcaption><span>The first screen I open. Every count has a list behind it.</span></figcaption></figure>
+<p>The temptation in a dashboard is to filter those rows out and draw a clean chart. I think that is the wrong trade. A dashboard that hides its own mess teaches people to trust a number that quietly excludes the rows with no NPSN, and then the count of institutions looks complete and is not. My rule since this build: invisible bad data is a bug, not tidiness.</p>
+<h2>Then the data said two things I didn't expect</h2>
+<p>The first was a label lying to me. Every per-PIC table had a bucket called &quot;Tanpa Wilayah&quot;, without a region. It reads like a geography problem. It never was one. In this year's view, 7,602 of 9,210 institutions had no PIC at all; the bucket was the absence of an owner wearing a place name.</p>
+<p>The second was the stage chart. 94% of the institutions sitting in Inisiasi had been there for more than 30 days, and the average time in that stage was 180 days. Inisiasi is where a school enters the pipeline. It had turned into where schools wait.</p>
+<p>Those two sentences were worth the build on their own. Neither was in the brief, and I could not have found either one until the data was in a shape where I could ask. The PIC field I deliberately did not fill in: a missing owner is ownership data, and inventing one to make a table look finished is worse than showing an empty cell with a count next to it.</p>
+<h2>The half day turned into a week</h2>
+<p>Then the team used it, and the work changed shape. Everything below came from someone using the thing, not from the original plan.</p>
+<ul><li>Loading states. A slow query used to look like a button that did nothing, so people pressed it twice and stopped trusting the result. A skeleton is not decoration; it is the difference between working and broken.</li><li>Tooltips that open on tap, not only on hover, because most of the reading happens on a phone.</li><li>A TREG filter, because TREG is the slice the team actually argues about.</li><li>A pipeline stage you can click, which lists the schools behind that bar, longest stuck first, with the days visible.</li><li>An append-only edit history, so every change has a name, a time and a before-and-after. Nothing is rewritten in place, and there is no delete anywhere; duplicates are merged softly, so the losing row still exists.</li><li>A weekly default period. Their report meeting is every week, and a dashboard that opens on the last 30 days makes the first sentence of the meeting &quot;let me change the dates&quot;. A default period is a product decision, not a preference.</li></ul>
+<p>One small thing I keep coming back to: a table that shows six rows with no page count reads as &quot;that's all there is&quot;. The number and the pager are part of the data.</p>
+<h2>A page that ships 24,000 rows is a download</h2>
+<p>The first version built a snapshot of the whole database inside the app and computed every chart from it in JavaScript. Each page load shipped 2.3 MB, and a cold start took 75 seconds. That is not slow. That is a different product.</p>
+<p>I measured before I touched it, which is how I know the 75 seconds was real and not a feeling. The fix was to stop moving rows. The aggregations became SQL functions that return the totals, and a page now arrives with about 13 KB behind it. The cold start went to 0.26 seconds, warm pages sit around a third of a second, and a test fails the build if the payload drifts past its budget.</p>
+<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="1080" height="720" poster="../assets/motion/payload.jpg" preload="metadata" muted playsinline loop aria-label="A page carrying a 2.3 MB snapshot of every row collapses to a 13 KB page of totals, and the clock falls from 75 seconds to 0.26."><source src="../assets/motion/payload.mp4" type="video/mp4"></video><img class="fig__still" src="https://rilambang.github.io/assets/motion/payload.gif" alt="A page carrying a 2.3 MB snapshot of every row collapses to a 13 KB page of totals, and the clock falls from 75 seconds to 0.26." width="720" height="480" loading="lazy" decoding="async"></div><figcaption><span>Same numbers. The rows stop travelling.</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>
+<p>Two lessons, and the second one is the one I paid for. Measure first: the number was worse than the complaint. And the cheapest row is the one the database never sends.</p>
+<h2>Three things I'd tell another engineer</h2>
+<p><strong>Prove parity before you add a feature.</strong> A dashboard is a claim about data you did not create. Until both sides agree row for row, every screen you build is an opinion.</p>
+<p><strong>Let the meeting cadence choose the default period.</strong> Whatever range the report meeting uses is the range the page should open on. It sounds too small to matter, and it was the first thing everyone noticed.</p>
+<p><strong>Treat invisible bad data as a bug.</strong> A filter that hides 53 rows is a filter that changes the total. Count them, show them, and give someone a button.</p>
+<p>Two honest notes before I stop. This was built on free tiers, and the risk that actually needed a decision was the licence, not the limits. And animations only help when they explain where something came from: a page that slides in from the right says you went deeper, a row that fades in for no reason just makes you wait.</p>
+<p>The dashboard is in use and the sheet is on its way out. That is the only review that counted.</p>
+
+<p class="post__foot">Written from experience shipping iOS apps. No client names, no internal details, no unpublished numbers.</p>
+</article>
+<nav class="pager" aria-label="More writing"><a href="a-view-that-ignores-taps-ignores-scrolls.html"><span>Earlier</span>A view that ignores taps ignores scrolls</a><i></i></nav>
+</main>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

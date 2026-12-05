@@ -4,8 +4,9 @@ import { Clip, FPS, type Motion } from './kit'
 import names from './one-phone-two-names'
 import sheet from './the-sheet-that-measured-itself'
 import touch from './a-view-that-ignores-taps-ignores-scrolls'
+import dashboard from './half-a-day-to-build-a-week-to-listen'
 
-const all: Motion[] = [...names, ...sheet, ...touch]
+const all: Motion[] = [...names, ...sheet, ...touch, ...dashboard]
 
 registerRoot(() => (
   <>

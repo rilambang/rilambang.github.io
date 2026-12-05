@@ -16,7 +16,7 @@ const ORDER = ['kiosk-and-assessment-apps', 'splitting-an-app-into-local-package
   'exam-mode-one-screen-earlier', 'what-a-year-of-ai-native-ios-still-cant-prove', 'an-audit-week-on-a-shipping-ios-app',
   'one-sign-in-across-app-and-web', 'every-way-out-of-an-exam', 'the-release-that-only-changed-its-words',
   'let-the-pipeline-say-it-out-loud', 'one-phone-two-names', 'the-sheet-that-measured-itself',
-  'a-view-that-ignores-taps-ignores-scrolls']
+  'a-view-that-ignores-taps-ignores-scrolls', 'half-a-day-to-build-a-week-to-listen']
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -43,6 +43,14 @@ const MOTION = {
   'touches-back': { loop: true, w: 1080, h: 720, alt: 'With touches back on, a drag brings the last line into view, a tap on the content no longer selects, and a tap on the radio circle does.', cap: 'One shortcut given up, one gesture given back.' },
   'which-gesture': { loop: true, w: 1080, h: 720, alt: 'Tapping to select has another route, the radio circle. Dragging to scroll has none, so it is the one to keep.', cap: 'When gestures compete, keep the one that has no other route.' },
   'drag-to-end': { loop: true, w: 1080, h: 720, alt: 'Two boxes, touches off and on, look the same in a screenshot. Dragging to the end brings the last line in only where touches are on.', cap: 'A picture can\'t tell them apart. A drag can.' },
+  parity: { loop: true, w: 1080, h: 720, alt: 'Two columns of rows, the sheet and the app, are hashed against each other. Every pair matches, and the difference counters stay at zero.', cap: 'Two copies, one hash each. The zero is the whole point.' },
+  payload: { loop: true, w: 1080, h: 720, alt: 'A page carrying a 2.3 MB snapshot of every row collapses to a 13 KB page of totals, and the clock falls from 75 seconds to 0.26.', cap: 'Same numbers. The rows stop travelling.' },
+}
+
+// Post screenshots: the running product, cropped to the part the text talks about and
+// checked for personal data. Files live in site/assets/posts/; caption and alt here.
+const SHOTS = {
+  'need-actions': { file: 'need-actions.png', w: 1440, h: 780, alt: 'The Need Actions screen, with 24,612 open issues: 53 rows with no NPSN, 118 invalid NPSN, 234 duplicates and 24,207 rows missing a field, above a list of schools to fix.', cap: 'The first screen I open. Every count has a list behind it.' },
 }
 
 // ── markdown subset: ## h2, paragraphs, - lists, > quotes, ``` code, ::fig id ─────────
@@ -88,6 +96,14 @@ function render(md, slug) {
         `<figcaption><span>${esc(m.cap)}</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>`)
       i++; continue
     }
+    if (l.startsWith('::shot ')) {
+      const id = l.slice(7).trim(), s = SHOTS[id]
+      if (!s) throw new Error(`${slug}: unknown shot "${id}"`)
+      figs++
+      out.push(`<figure class="fig fig--shot"><div class="fig__frame"><img class="fig__shot" src="${SITE}/assets/posts/${s.file}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy" decoding="async"></div>` +
+        `<figcaption><span>${esc(s.cap)}</span></figcaption></figure>`)
+      i++; continue
+    }
     if (l.startsWith('## ')) { out.push(`<h2>${inline(l.slice(3))}</h2>`); i++; continue }
     if (l.startsWith('> ')) {
       const q = []; while (i < lines.length && lines[i].startsWith('> ')) q.push(lines[i++].slice(2))
@@ -102,7 +118,7 @@ function render(md, slug) {
       out.push(`<ul>${items.map((t) => `<li>${inline(t)}</li>`).join('')}</ul>`); continue
     }
     const p = []
-    while (i < lines.length && lines[i].trim() && !/^(## |- |> |```|::fig |::motion )/.test(lines[i])) p.push(lines[i++])
+    while (i < lines.length && lines[i].trim() && !/^(## |- |> |```|::fig |::motion |::shot )/.test(lines[i])) p.push(lines[i++])
     out.push(`<p>${inline(p.join(' '))}</p>`)
   }
   if (!figs) throw new Error(`${slug}: every article needs at least one figure`)
@@ -113,7 +129,7 @@ function loadPost(slug) {
   const raw = fs.readFileSync(path.join(HERE, 'posts', `${slug}.md`), 'utf8')
   const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
   const meta = Object.fromEntries(m[1].split('\n').map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]))
-  const words = m[2].replace(/::(fig|motion) .*/g, '').split(/\s+/).length
+  const words = m[2].replace(/::(fig|motion|shot) .*/g, '').split(/\s+/).length
   return { slug, ...meta, body: render(m[2], slug), minutes: Math.max(1, Math.round(words / 220)) }
 }
 const POSTS = ORDER.map(loadPost)
