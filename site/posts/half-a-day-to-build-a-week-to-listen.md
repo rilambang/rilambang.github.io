@@ -54,7 +54,7 @@ One small thing I keep coming back to: a table that shows six rows with no page 
 
 The first version built a snapshot of the whole database inside the app and computed every chart from it in JavaScript. Each page load shipped 2.3 MB, and a cold start took 75 seconds. That is not slow. That is a different product.
 
-I measured before I touched it, which is how I know the 75 seconds was real and not a feeling. The fix was to stop moving rows. The aggregations became SQL functions that return the totals, and a page now arrives with about 13 KB behind it. The cold start went to 0.26 seconds, warm pages sit around a third of a second, and a test fails the build if the payload drifts past its budget.
+I measured before I touched it, which is how I know the 75 seconds was real and not a feeling. The fix was to stop moving rows. The aggregations became SQL functions that return the totals, and a page now arrives with about 13 KB behind it. The cold start went to 0.26 seconds, every warm page comes back in under a second, and a test fails the build if the payload drifts past its budget.
 
 ::motion payload
 
