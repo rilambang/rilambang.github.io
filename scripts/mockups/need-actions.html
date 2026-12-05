@@ -1,8 +1,12 @@
 <!doctype html>
-<!-- Illustration, not a capture: the Need Actions screen redrawn by hand with sample
-     rows. Every row is a placeholder and says so: school names end in "CONTOH", NPSNs sit
-     in the 0000000x sample block, PICs are "PIC Contoh A/B/C", and sheet rows start at 90001,
-     above anything in the real sheet. Never copy a name, NPSN, PIC or row from real data. Render:
+<!-- Illustration, not a capture: the Need Actions screen redrawn by hand with invented
+     rows. Every school, NPSN, PIC name and region below is fictional, and the institutions are
+     deliberately foreign (Western and East Asian), so no row can pass for a real Pijar school:
+     NPSNs use the 8888xxxx sample block (the invalid rows are deliberately malformed), PICs are
+     invented foreign names, regions are REG-Wn/REG-En, not real Telkom regions, and sheet rows
+     start at 90001, above the real sheet. Checked against the live database: zero name matches,
+     zero NPSN matches, zero row-id collisions with follow_ups. Never copy a row, name or NPSN
+     from real data. Render:
      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
        --screenshot=site/assets/posts/need-actions-mock.png --window-size=1440,780 \
        --force-device-scale-factor=2 --hide-scrollbars scripts/mockups/need-actions.html -->
@@ -89,50 +93,50 @@
     <tbody>
       <tr>
         <td><span class="tag">Tanpa NPSN</span><div class="note">NPSN kosong di sheet</div></td>
-        <td><div class="school">SD NEGERI 01 CONTOH</div><div class="note">Belum ada NPSN</div></td>
-        <td><div class="region">SUMBAGTENG</div><div class="note">PIC Contoh A</div></td>
+        <td><div class="school">Northgate High School</div><div class="note">Belum ada NPSN</div></td>
+        <td><div class="region">REG-W1 / Witel Northgate</div><div class="note">PIC J. Whitmore</div></td>
         <td><div class="row-n">90001</div></td>
         <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
       </tr>
       <tr>
         <td><span class="tag">NPSN tidak valid</span><div class="note">Format tidak cocok</div></td>
-        <td><div class="school">SMP NEGERI 02 CONTOH</div><div class="note">0000000</div></td>
-        <td><div class="region">JABAR</div><div class="note">PIC Contoh B</div></td>
+        <td><div class="school">Sakura Gakuen</div><div class="note">8888-0002</div></td>
+        <td><div class="region">REG-E1 / Witel Sakura</div><div class="note">PIC A. Tanaka</div></td>
         <td><div class="row-n">90002</div></td>
         <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
       </tr>
       <tr>
         <td><span class="tag">Duplikat</span><div class="note">Nama mirip baris lain</div></td>
-        <td><div class="school">SMK BINA CONTOH (2)</div><div class="note">Baris 90003 dan 90031</div></td>
-        <td><div class="region">JABAR</div><div class="note">PIC —</div></td>
+        <td><div class="school">Westbridge Academy (2)</div><div class="note">Baris 90003 dan 90031</div></td>
+        <td><div class="region">REG-W2 / Witel Westbridge</div><div class="note">PIC —</div></td>
         <td><div class="row-n">90003</div></td>
         <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
       </tr>
       <tr>
         <td><span class="tag">Field kosong</span><div class="note">Witel belum diisi</div></td>
-        <td><div class="school">MTs CONTOH NUSANTARA</div><div class="note">NPSN 00000004</div></td>
-        <td><div class="region">BANTEN</div><div class="note">PIC Contoh C</div></td>
+        <td><div class="school">Hoshino High School</div><div class="note">NPSN 88880004</div></td>
+        <td><div class="region">REG-E2 / Witel Hoshino</div><div class="note">PIC H. Nakamura</div></td>
         <td><div class="row-n">90004</div></td>
         <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
       </tr>
       <tr>
         <td><span class="tag">Tanpa NPSN</span><div class="note">NPSN kosong di sheet</div></td>
-        <td><div class="school">SD NEGERI 03 CONTOH</div><div class="note">Belum ada NPSN</div></td>
-        <td><div class="region">SUMBAGTENG</div><div class="note">PIC Contoh D</div></td>
+        <td><div class="school">St. Aldric Secondary</div><div class="note">Belum ada NPSN</div></td>
+        <td><div class="region">REG-W3 / Witel Aldric</div><div class="note">PIC M. Ellery</div></td>
         <td><div class="row-n">90005</div></td>
         <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
       </tr>
       <tr>
         <td><span class="tag">NPSN tidak valid</span><div class="note">Format tidak cocok</div></td>
-        <td><div class="school">MA CONTOH MANDIRI</div><div class="note">0000000</div></td>
-        <td><div class="region">JABAR</div><div class="note">PIC Contoh B</div></td>
+        <td><div class="school">Yongsan Academy</div><div class="note">8888002</div></td>
+        <td><div class="region">REG-E3 / Witel Yongsan</div><div class="note">PIC S. Park</div></td>
         <td><div class="row-n">90006</div></td>
         <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
       </tr>
       <tr>
         <td><span class="tag">Duplikat</span><div class="note">Nama mirip baris lain</div></td>
-        <td><div class="school">SMA NEGERI 01 CONTOH (2)</div><div class="note">Baris 90007 dan 90061</div></td>
-        <td><div class="region">JABAR</div><div class="note">PIC Contoh A</div></td>
+        <td><div class="school">Meikai Senior High (2)</div><div class="note">Baris 90007 dan 90061</div></td>
+        <td><div class="region">REG-E4 / Witel Meikai</div><div class="note">PIC D. Okonkwo</div></td>
         <td><div class="row-n">90007</div></td>
         <td><div class="act"><input class="field" value="NPSN 8 digit" readonly><button class="btn btn--go">Buat institusi</button><button class="btn btn--no">Bukan sekolah</button></div></td>
       </tr>
