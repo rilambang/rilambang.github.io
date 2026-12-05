@@ -25,8 +25,6 @@ The sheet had rows that could not become institutions, and no chart could show y
 
 Today it holds 53 rows with a school name and no NPSN, 118 NPSN that fail the format check, 234 rows that look like duplicates and 24,207 rows missing a field. That is 24,612 open issues, and each one has a button and a record of who dealt with it.
 
-::shot need-actions
-
 The temptation in a dashboard is to filter those rows out and draw a clean chart. I think that is the wrong trade. A dashboard that hides its own mess teaches people to trust a number that quietly excludes the rows with no NPSN, and then the count of institutions looks complete and is not. My rule since this build: invisible bad data is a bug, not tidiness.
 
 ## Then the data said two things I didn't expect

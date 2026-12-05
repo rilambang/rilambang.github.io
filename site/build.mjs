@@ -49,9 +49,7 @@ const MOTION = {
 
 // Post screenshots: the running product, cropped to the part the text talks about and
 // checked for personal data. Files live in site/assets/posts/; caption and alt here.
-const SHOTS = {
-  'need-actions': { file: 'need-actions.png', w: 1440, h: 780, alt: 'The Need Actions screen, with 24,612 open issues: 53 rows with no NPSN, 118 invalid NPSN, 234 duplicates and 24,207 rows missing a field, above a list of schools to fix.', cap: 'The first screen I open. Every count has a list behind it.' },
-}
+const SHOTS = {}
 
 // ── markdown subset: ## h2, paragraphs, - lists, > quotes, ``` code, ::fig id ─────────
 const inline = (s) => {
