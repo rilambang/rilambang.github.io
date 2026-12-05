@@ -51,7 +51,7 @@ const MOTION = {
 // checked for personal data. Files live in site/assets/posts/; caption and alt here.
 const SHOTS = {
   // Drawn, not captured: scripts/mockups/need-actions.html renders this with invented rows.
-  'need-actions-mock': { file: 'need-actions-mock.png', w: 1440, h: 780, alt: 'A drawn mock-up of the Need Actions screen: counters for open issues, a search box, and seven sample school rows, each with a problem tag, an institution, a region and PIC, a sheet row number and buttons to fix it.', cap: 'Ilustrasi antarmuka dengan data contoh, bukan data pelanggan.' },
+  'need-actions-mock': { file: 'need-actions-mock.png', w: 1440, h: 780, alt: 'A drawn mock-up of the Need Actions screen: counters for open issues, a search box, and seven sample school rows, each with a problem tag, an institution, a region and PIC, a sheet row number and buttons to fix it.', cap: 'Interface illustration with sample data, not customer data.' },
 }
 
 // ── markdown subset: ## h2, paragraphs, - lists, > quotes, ``` code, ::fig id ─────────
