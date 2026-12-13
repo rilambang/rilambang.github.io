@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A reset that kept its place</title>
+<meta name="description" content="A Clear control on a long SwiftUI screen did its job and threw the reader back to the top of the page. The reset was riding on view identity. Moving it into an environment value let each part empty itself in place, and it turned up a nil that meant the opposite of empty.">
+<meta name="author" content="Muhammad Ilham Rilambang">
+<link rel="canonical" href="https://rilambang.github.io/blog/a-reset-that-kept-its-place.html">
+<meta name="theme-color" content="#f9eff2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f0914" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A reset that kept its place">
+<meta property="og:description" content="A Clear control on a long SwiftUI screen did its job and threw the reader back to the top of the page. The reset was riding on view identity. Moving it into an environment value let each part empty itself in place, and it turned up a nil that meant the opposite of empty.">
+<meta property="og:url" content="https://rilambang.github.io/blog/a-reset-that-kept-its-place.html">
+<meta property="og:image" content="https://rilambang.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="me" href="https://github.com/rilambang"><link rel="me" href="https://x.com/rilambang">
+<link rel="alternate" type="application/rss+xml" title="Writing" href="https://rilambang.github.io/feed.xml">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237a1c3a'/><circle cx='16' cy='16' r='7' fill='%23ffd9e2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="top__name" href="../">Muhammad Ilham Rilambang</a>
+<nav aria-label="Main"><a href="../#work">Work</a><a href="../blog/">Writing</a><a href="../#path">Path</a><a href="../#contact">Contact</a></nav></header>
+<div class="progress" aria-hidden="true"></div><main id="main"><article class="post">
+<header class="post__head"><p class="post__tag">Behaviour</p><h1>A reset that kept its place</h1><p class="post__sum">A Clear control on a long SwiftUI screen did its job and threw the reader back to the top of the page. The reset was riding on view identity. Moving it into an environment value let each part empty itself in place, and it turned up a nil that meant the opposite of empty.</p><p class="post__meta">4 min read</p></header>
+<p>The screen is a long <code>ScrollView</code> with several kinds of input stacked in it: a text box, a list you reorder by dragging, a board where you draw connections between two columns, a list of ticks, and a web view that renders some of the content. I added a control that clears whatever the reader has entered on that screen.</p>
+<p>It went to testers, it cleared everything, and the first note back was a question: could it be done without refreshing the page, because the refresh takes you back to the top?</p>
+<p>That was a fair question. On a long screen, the scroll position is the thing the reader has invested in. They clear because they want to try again right there, not to start the page over.</p>
+<h2>Why I reached for identity</h2>
+<p>Most of the state on that screen isn't in the model. The text box keeps its text in <code>@State</code>. The ordering list keeps its own order while you drag. The board keeps the lines you've drawn. The tick list keeps which rows are ticked. The web view keeps a selection inside its own page. Clearing the stored answer doesn't reach any of that.</p>
+<p>The quick way to make all of them forget at once is to change their identity. Give the answer area an <code>.id</code> that includes a token, bump the token on Clear, and SwiftUI throws the old views away and builds new ones with fresh state. Roughly:</p>
+<pre><code>answerArea
+    .id(clearToken)</code></pre>
+<p>It worked, and I'd written down that this was the point: rebuild, so nothing is left behind.</p>
+<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="1440" height="500" poster="../assets/motion/rebuilt-to-top.jpg" preload="metadata" muted playsinline loop aria-label="Pressing Clear sends a dot to the identity box, which turns over and sends a dot into a scroll view showing cards 4 to 7. Every card is destroyed and rebuilt, and the scroll offset falls from 300 points to 0, so cards 1 to 4 are on screen. The reader then scrolls back down and answers again."><source src="../assets/motion/rebuilt-to-top.mp4" type="video/mp4"></video><img class="fig__still" src="https://rilambang.github.io/assets/motion/rebuilt-to-top.gif" alt="Pressing Clear sends a dot to the identity box, which turns over and sends a dot into a scroll view showing cards 4 to 7. Every card is destroyed and rebuilt, and the scroll offset falls from 300 points to 0, so cards 1 to 4 are on screen. The reader then scrolls back down and answers again." width="720" height="250" loading="lazy" decoding="async"></div><figcaption><span>Change the identity and the scroll view loses its place with the views.</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>
+<h2>Identity carries more than state</h2>
+<p>When identity changes, SwiftUI isn't resetting a view. It removes one and inserts another. Inside a <code>ScrollView</code>, that swap collapses the content for a moment, and the scroll view anchors itself again on the content it now has, which starts at the top.</p>
+<p>The offset belongs to the scroll view, but it's measured against the content, and I'd just replaced the content. &quot;Rebuild&quot; was an accurate description of what I asked for. It just wasn't what the reader wanted.</p>
+<p>Identity is the right tool when the thing on screen really is a different thing. Here that means a different item, or a different text size, because the layout starts over anyway. Clearing isn't either of those. It's the same thing, changed.</p>
+<h2>Send a signal, not a new view</h2>
+<p>So the answer area keeps its identity for those two cases only, and the clear travels as a value in the environment. Each component reads it and empties its own state when it changes:</p>
+<pre><code>answerArea
+    .id(AnswerIdentity(item: index, textSize: size))
+    .environment(\.clearToken, clearToken)
+
+// inside each component
+@Environment(\.clearToken) private var clearToken
+// ...
+.onChange(of: clearToken) { text = &quot;&quot; }</code></pre>
+<p>Nothing is removed or inserted, so the scroll view has nothing to re-anchor on. The offset survives.</p>
+<figure class="fig fig--motion"><div class="fig__frame"><video class="fig__video" width="1440" height="500" poster="../assets/motion/cleared-in-place.jpg" preload="metadata" muted playsinline loop aria-label="Pressing Clear sends one changed value into a scroll view showing parts 4 to 6. It branches to each part, and each one empties its own answer. The scroll offset stays at 300 points and the identity stays unchanged."><source src="../assets/motion/cleared-in-place.mp4" type="video/mp4"></video><img class="fig__still" src="https://rilambang.github.io/assets/motion/cleared-in-place.gif" alt="Pressing Clear sends one changed value into a scroll view showing parts 4 to 6. It branches to each part, and each one empties its own answer. The scroll offset stays at 300 points and the identity stays unchanged." width="720" height="250" loading="lazy" decoding="async"></div><figcaption><span>A signal instead of a new view: each part empties itself and the page stays put.</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>
+<p>There's a cost, and I'd rather name it. The <code>.id</code> version was one line. The signal version is a small handler in every component, the web view included, whose selection lives inside its own page. But the one line didn't remove that work. It hid the fact that each component owned state, and paid for the hiding with the reader's place on the page. The handlers are just that ownership written down.</p>
+<h2>The nil that meant &quot;keep it&quot;</h2>
+<p>Moving the reset exposed something I'd have missed otherwise. For the connection board, &quot;no answer&quot; was written as <code>nil</code>. Elsewhere, the code that reads the current answer treats <code>nil</code> as &quot;nothing new here, use what's stored&quot;. So a cleared board would quietly get its old connections back the next time anything asked.</p>
+<p>The fix was an empty answer: a real value with nothing in it. The save path reads that as a change to send, and the item reads as unanswered.</p>
+<figure class="fig"><div class="fig__frame"><svg viewBox="0 0 720 250" role="img" aria-label="Two ways to write a cleared answer. Missing is read as nothing new, so the stored answer comes back. Empty is read as a change, so the question stays unanswered and the empty value is sent."><g class="pop" style="--t:0.3s"><rect x="30" y="40" width="170" height="56" rx="9" class="bx"/><text x="115" y="73" text-anchor="middle" class="tx">missing (nil)</text></g><line x1="200" y1="68" x2="245" y2="68" pathLength="1" class="dr ln mut" style="--t:0.6s;--d:0.3s"/><polygon points="245,68 237.8,64.5 237.8,71.5" class="hd mut" style="--t:0.855s"/><g class="pop" style="--t:0.8999999999999999s"><rect x="245" y="40" width="190" height="56" rx="9" class="bx"/><text x="340" y="73" text-anchor="middle" class="tx">nothing new here</text></g><line x1="435" y1="68" x2="480" y2="68" pathLength="1" class="dr ln mut" style="--t:1.2s;--d:0.3s"/><polygon points="480,68 472.8,64.5 472.8,71.5" class="hd mut" style="--t:1.455s"/><g class="pop" style="--t:1.4000000000000001s"><rect x="480" y="40" width="210" height="56" rx="9" class="bx ink"/><text x="585" y="73" text-anchor="middle" class="tx">old answer returns</text></g><g class="pop" style="--t:1.6s"><rect x="30" y="136" width="170" height="56" rx="9" class="bx"/><text x="115" y="169" text-anchor="middle" class="tx">empty answer</text></g><line x1="200" y1="164" x2="245" y2="164" pathLength="1" class="dr ln mut" style="--t:1.9000000000000001s;--d:0.3s"/><polygon points="245,164 237.8,160.5 237.8,167.5" class="hd mut" style="--t:2.1550000000000002s"/><g class="pop" style="--t:2.2s"><rect x="245" y="136" width="190" height="56" rx="9" class="bx"/><text x="340" y="169" text-anchor="middle" class="tx">a change to send</text></g><line x1="435" y1="164" x2="480" y2="164" pathLength="1" class="dr ln mut" style="--t:2.5s;--d:0.3s"/><polygon points="480,164 472.8,160.5 472.8,167.5" class="hd mut" style="--t:2.755s"/><g class="pop" style="--t:2.7s"><rect x="480" y="136" width="210" height="56" rx="9" class="bx"/><text x="585" y="169" text-anchor="middle" class="tx">unanswered, and saved</text></g><text x="360" y="236" text-anchor="middle" class="pop tx mut sm" style="--t:3.2s">Only one of them reads as cleared to the code that saves.</text></svg><img class="fig__still" src="https://rilambang.github.io/assets/figs/empty-not-missing.png" alt="Two ways to write a cleared answer. Missing is read as nothing new, so the stored answer comes back. Empty is read as a change, so the question stays unanswered and the empty value is sent." width="768" height="298" loading="lazy" decoding="async"></div><figcaption><span>Missing means use what you had. Empty means it was cleared.</span><button type="button" class="fig__replay" hidden>Replay</button></figcaption></figure>
+<p>The ordering list had a cousin of the same problem. Before the reader touches it, it shows the items in a starting order. That starting order isn't an answer, but if you store it as one, a cleared list counts as answered the moment it's drawn. It's not stored now.</p>
+<p>Both are the same mistake from opposite sides. One stored nothing and was read as &quot;keep the old one&quot;. The other stored something that wasn't a choice and was read as a choice. When a value can be missing, empty or a default, each reader of it needs to agree on which is which, and the only way I know to check is to follow the value to every place that reads it.</p>
+<h2>What I'd check next time</h2>
+<ul><li>Before resetting state with <code>.id</code>, list what else hangs on that identity: scroll position, focus, a running animation, a web view's loaded page.</li><li>Keep identity for &quot;this is a different thing&quot; and use a signal for &quot;this thing changed&quot;.</li><li>When clearing a value, check what every reader does with missing, empty and default. They aren't the same answer.</li><li>Try the reset on the longest content, scrolled near the bottom. A short screen has no position to lose, so it can't show you the bug.</li></ul>
+
+<p class="post__foot">Written from experience shipping iOS apps. No client names, no internal details, no unpublished numbers.</p>
+</article>
+<nav class="pager" aria-label="More writing"><a href="half-a-day-to-build-a-week-to-listen.html"><span>Earlier</span>Half a day to build, a week to listen</a><a href="a-period-filter-with-one-edge.html"><span>Later</span>A period filter with one edge</a></nav>
+</main>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

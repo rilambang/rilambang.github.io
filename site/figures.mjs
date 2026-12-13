@@ -603,5 +603,68 @@ export const figures = {
     })
     g.text(360, 244, 'Rows come from a file Apple ships, not from memory.', { t: 3.4, a: 'middle', tone: 'mut', sm: true })
   }),
+
+  // ── a-reset-that-kept-its-place ─────────────────────────────────────────
+  'empty-not-missing': () => make(250, 'Two ways to write a cleared answer. Missing is read as nothing new, so the stored answer comes back. Empty is read as a change, so the question stays unanswered and the empty value is sent.', 'Missing means use what you had. Empty means it was cleared.', (g) => {
+    ;[['missing (nil)', 'nothing new here', 'old answer returns', 'ink'], ['empty answer', 'a change to send', 'unanswered, and saved', '']].forEach(([a, b, c, tone], i) => {
+      const y = 40 + i * 96, t = 0.3 + i * 1.3
+      g.box(30, y, 170, 56, a, { t })
+      g.ln(200, y + 28, 245, y + 28, { t: t + 0.3, d: 0.3, tone: 'mut', head: true })
+      g.box(245, y, 190, 56, b, { t: t + 0.6 })
+      g.ln(435, y + 28, 480, y + 28, { t: t + 0.9, d: 0.3, tone: 'mut', head: true })
+      g.box(480, y, 210, 56, c, { t: t + 1.1, tone })
+    })
+    g.text(360, 236, 'Only one of them reads as cleared to the code that saves.', { t: 3.2, a: 'middle', tone: 'mut', sm: true })
+  }),
+
+  // ── a-period-filter-with-one-edge ───────────────────────────────────────
+  'two-labels': () => make(270, 'One page, two kinds of number. A snapshot total is labelled with the date it stands at; a period count of follow-ups says one institution can count more than once. A ratio of the two is removed.', 'Name the population next to the number.', (g) => {
+    ;[['Snapshot', 'Total, as of the end date'], ['Log', 'Follow-ups in this period']].forEach(([a, b], i) => {
+      const y = 30 + i * 74, t = 0.3 + i * 0.9
+      g.box(30, y, 150, 52, a, { t, tone: i ? 'ink' : '' })
+      g.ln(180, y + 26, 225, y + 26, { t: t + 0.3, d: 0.3, tone: 'mut', head: true })
+      g.box(225, y, 300, 52, b, { t: t + 0.5 })
+    })
+    g.text(545, 56, 'where things stand', { t: 0.9, tone: 'mut', sm: true, cls: 'fade' })
+    g.text(545, 130, 'one place may count twice', { t: 1.8, tone: 'mut', sm: true, cls: 'fade' })
+    g.box(30, 188, 300, 52, 'stalled (snapshot) ÷\nactive (period)', { t: 2.4, dash: true })
+    g.cross(352, 214, 10, { t: 3.0 })
+    g.text(380, 220, 'two populations: the tile goes', { t: 3.2, tone: 'ink', cls: 'fade' })
+  }),
+  'opt-in-period': () => make(230, 'A shared function gains an optional since parameter. Callers that pass nothing keep the old snapshot; only the page that needs a period passes one.', 'The new meaning is opt-in. The old one stays the default.', (g) => {
+    g.box(250, 85, 220, 64, 'stalled(to, since)\nsince: nothing by default', { t: 0.2, tone: 'ink' })
+    ;[['Alert list', 'passes nothing', 30], ['Person page', 'passes the period', 490]].forEach(([a, b, x], i) => {
+      const t = 0.8 + i * 1.1, left = x < 300
+      g.box(x, 30, 200, 52, a, { t })
+      g.text(x + 100, 104, b, { t: t + 0.2, a: 'middle', tone: 'mut', sm: true, cls: 'fade' })
+      g.ln(left ? 230 : 490, 56, left ? 250 : 470, 100, { t: t + 0.4, d: 0.3, tone: 'mut', head: true })
+      g.box(x, 160, 200, 52, left ? 'same snapshot as before' : 'changes with the period', { t: t + 0.8, tone: left ? '' : 'ink' })
+      g.ln(left ? 250 : 470, 135, left ? 230 : 490, 180, { t: t + 0.6, d: 0.3, tone: 'mut', head: true })
+    })
+  }),
+
+  // ── a-transcript-is-not-a-listen ────────────────────────────────────────
+  'beam-dropped': () => make(210, 'A two-sentence line, full length in the audio, goes to two transcription settings. The fast one returns only the first sentence and flags missing words; the careful one returns both and matches the script, so the audio was never the problem.', 'The flag was the checker\'s, not the voice\'s.', (g) => {
+    g.box(30, 50, 170, 110, 'the audio\nboth sentences', { t: 0.2 })
+    ;[['sentence one\nfast setting', 'flag: words missing', 'ink'], ['both sentences\ncareful setting', 'matches the script', '']].forEach(([b, c, tone], i) => {
+      const y = 30 + i * 94, t = 0.7 + i * 1.2
+      g.ln(200, 105, 250, y + 28, { t, d: 0.3, tone: 'mut', head: true })
+      g.box(250, y, 220, 56, b, { t: t + 0.3 })
+      g.ln(470, y + 28, 505, y + 28, { t: t + 0.6, d: 0.3, tone: 'mut', head: true })
+      g.box(505, y, 185, 56, c, { t: t + 0.8, tone })
+    })
+  }),
+  'checker-quadrants': () => make(300, 'Four outcomes of comparing a transcript with the script. Pass and right is fine. Flag and wrong is the check working. Flag but right is a false alarm from the checker. Pass but wrong, like a spelled-out word, is the one no transcript can show.', 'Only one corner needs a human ear, and it is the quiet one.', (g) => {
+    g.text(255, 30, 'the audio is right', { t: 0, a: 'middle', tone: 'mut', sm: true })
+    g.text(545, 30, 'the audio is wrong', { t: 0, a: 'middle', tone: 'mut', sm: true })
+    g.text(30, 100, 'flag', { t: 0.2, tone: 'mut' })
+    g.text(30, 210, 'pass', { t: 0.2, tone: 'mut' })
+    g.box(120, 160, 270, 96, 'fine', { t: 0.5 })
+    g.box(410, 160, 270, 96, 'missed\na spelled-out acronym', { t: 1.4, tone: 'ink' })
+    g.box(120, 48, 270, 96, 'false alarm\na dropped sentence', { t: 0.9 })
+    g.box(410, 48, 270, 96, 'caught\na name heard wrong', { t: 1.1 })
+    g.ring(404, 154, 282, 108, { t: 2.0 })
+    g.text(545, 286, 'listen here', { t: 2.6, a: 'middle', tone: 'ink', sm: true })
+  }),
 }
 export { W }

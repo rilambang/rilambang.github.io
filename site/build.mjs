@@ -16,7 +16,8 @@ const ORDER = ['kiosk-and-assessment-apps', 'splitting-an-app-into-local-package
   'exam-mode-one-screen-earlier', 'what-a-year-of-ai-native-ios-still-cant-prove', 'an-audit-week-on-a-shipping-ios-app',
   'one-sign-in-across-app-and-web', 'every-way-out-of-an-exam', 'the-release-that-only-changed-its-words',
   'let-the-pipeline-say-it-out-loud', 'one-phone-two-names', 'the-sheet-that-measured-itself',
-  'a-view-that-ignores-taps-ignores-scrolls', 'half-a-day-to-build-a-week-to-listen']
+  'a-view-that-ignores-taps-ignores-scrolls', 'half-a-day-to-build-a-week-to-listen',
+  'a-reset-that-kept-its-place', 'a-period-filter-with-one-edge', 'a-transcript-is-not-a-listen']
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -45,6 +46,10 @@ const MOTION = {
   'drag-to-end': { loop: true, w: 1080, h: 720, alt: 'Two boxes, touches off and on, look the same in a screenshot. Dragging to the end brings the last line in only where touches are on.', cap: 'A picture can\'t tell them apart. A drag can.' },
   parity: { loop: true, w: 1080, h: 720, alt: 'Two columns of rows, the sheet and the app, are hashed against each other. Every pair matches, and the difference counters stay at zero.', cap: 'Two copies, one hash each. The zero is the whole point.' },
   payload: { loop: true, w: 1080, h: 720, alt: 'A page carrying a 2.3 MB snapshot of every row collapses to a 13 KB page of totals, and the clock falls from 75 seconds to 0.26.', cap: 'Same numbers. The rows stop travelling.' },
+  'rebuilt-to-top': { loop: true, alt: 'Pressing Clear sends a dot to the identity box, which turns over and sends a dot into a scroll view showing cards 4 to 7. Every card is destroyed and rebuilt, and the scroll offset falls from 300 points to 0, so cards 1 to 4 are on screen. The reader then scrolls back down and answers again.', cap: 'Change the identity and the scroll view loses its place with the views.' },
+  'cleared-in-place': { loop: true, alt: 'Pressing Clear sends one changed value into a scroll view showing parts 4 to 6. It branches to each part, and each one empties its own answer. The scroll offset stays at 300 points and the identity stays unchanged.', cap: 'A signal instead of a new view: each part empties itself and the page stays put.' },
+  'one-edge-window': { loop: true, alt: 'Five rows of follow-ups on a time axis with a period window sliding to an earlier month and back. The count of rows with a latest follow-up on or before the end stays at 5 of 5, while the count of rows with a follow-up inside the window moves between 3 and 1.', cap: 'Same rows, two questions. Only one of them notices where the period starts.' },
+  'same-text-two-sounds': { loop: true, alt: 'Two readings of one word, said as jay-peg and spelled out as J-P-E-G, travel into speech to text. Both come out as JPEG, and both pass the comparison with the script.', cap: 'Two readings, one transcript. A word check passes both.' },
 }
 
 // Post screenshots: the running product, cropped to the part the text talks about and
