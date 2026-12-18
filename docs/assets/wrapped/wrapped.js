@@ -193,7 +193,6 @@
     ctx.textAlign = 'left'
     ctx.fillStyle = '#ff8aa3'
     ctx.font = `600 30px ${disp}`
-    ctx.fillText('IN WORK', 128, 168)
     ctx.textAlign = 'right'
     ctx.fillText(`${s.year} WRAPPED`, W - 128, 168)
     ctx.textAlign = 'left'
@@ -269,9 +268,6 @@
     ctx.fillStyle = '#d6b9c1'; ctx.font = `500 26px ${disp}`
     ctx.textAlign = 'left'
     ctx.fillText(s.dateLabel, 128, 1782)
-    ctx.textAlign = 'right'
-    ctx.fillText('NO ANALYTICS', W - 128, 1782)
-    ctx.textAlign = 'left'
   }
 
   const statusEl = document.getElementById('wr-status')

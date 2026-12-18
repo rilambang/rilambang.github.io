@@ -63,7 +63,7 @@ const card = (Y) => {
       <text x="467" y="455">${esc(Y.languages[0].name)} · ${n(Y.languages[0].commits)} commits</text>
     </g>
     <text x="82" y="536" font-size="20" font-weight="700" fill="#fcf0f3">Muhammad Ilham Rilambang</text>
-    <text x="1118" y="536" font-size="14" font-weight="500" letter-spacing="1.5" fill="#d6b9c1" text-anchor="end">${Y.rangePill.toUpperCase()} · NO ANALYTICS</text>
+    <text x="1118" y="536" font-size="14" font-weight="500" letter-spacing="1.5" fill="#d6b9c1" text-anchor="end">${Y.rangePill.toUpperCase()}</text>
   </g>
 </svg>
 `
