@@ -454,7 +454,7 @@ export function wrappedBody(root = '../', isRoot = true) {
         <p class="wr-kicker rv">2026, in one card</p>
         <h2 class="wr-title wr-title--sm rv" style="--d:.05s">Take the year with you.</h2>
         <div class="wr-share rv" style="--d:.1s">
-          <canvas id="wr-canvas" class="wr-canvas" width="1080" height="1920" aria-label="Share card: ${n(W.commits)} commits, ${W.projects} projects, ${W.activeDays} active days, ${W.longestStreak}-day streak, top project ${esc(W.ranked[0].name)}, top language Swift, No. ${W.milestone.rank} in Education on ${esc(W.milestone.dateShort)}."></canvas>
+          <canvas id="wr-canvas" class="wr-canvas" width="1080" height="1920" aria-label="Share card: ${n(W.commits)} commits, ${W.projects} projects, ${W.activeDays} active days, ${W.longestStreak}-day streak, top project ${esc(W.ranked[0].name)}, top language Swift."></canvas>
           <div class="wr-share__copy">
             <p class="wr-sub wr-sub--small">A story card for your camera roll or a chat.</p>
             <div class="wr-share__actions wr__no-nav">

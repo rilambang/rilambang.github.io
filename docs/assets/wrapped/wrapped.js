@@ -13,23 +13,6 @@
   const stats = statsEl ? JSON.parse(statsEl.textContent) : null
   const last = slides.length - 1
   const n = (x) => Math.round(x).toLocaleString('en-US')
-  const scriptEl = document.currentScript || document.querySelector('script[src*="assets/wrapped/wrapped.js"]')
-  const ICON_SRC = new URL('pijar-icon.jpg', scriptEl ? scriptEl.src : location.href).href
-  let pijarIcon = null
-  let iconPromise = null
-  function loadPijarIcon() {
-    if (pijarIcon) return Promise.resolve(pijarIcon)
-    if (!iconPromise) {
-      iconPromise = new Promise((resolve) => {
-        const img = new Image()
-        img.decoding = 'async'
-        img.onload = () => { pijarIcon = img; resolve(img) }
-        img.onerror = () => resolve(null)
-        img.src = ICON_SRC
-      })
-    }
-    return iconPromise
-  }
 
   let cur = 0
   let elapsed = 0
@@ -170,7 +153,7 @@
     }
   }
 
-  function drawCard(canvas, s, icon) {
+  function drawCard(canvas, s) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const W = canvas.width, H = canvas.height
@@ -231,50 +214,19 @@
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
     ctx.beginPath(); ctx.moveTo(128, 730); ctx.lineTo(W - 128, 730); ctx.stroke()
 
-    if (s.milestone) {
-      const m = s.milestone
-      rr(ctx, 128, 750, W - 256, 118, 26)
-      ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fill()
-      ctx.strokeStyle = 'rgba(255,138,163,0.5)'; ctx.lineWidth = 2; ctx.stroke()
-      ctx.fillStyle = '#ff8aa3'; ctx.font = `800 64px ${disp}`
-      ctx.fillText(`#${m.rank}`, 156, 830)
-      ctx.fillStyle = '#fcf0f3'; ctx.font = `700 36px ${disp}`
-      ctx.fillText('in Education', 266, 791)
-      ctx.fillStyle = '#d6b9c1'; ctx.font = `500 23px ${disp}`
-      ctx.fillText('Indonesia App Store · iPhone', 266, 823)
-      ctx.font = `500 21px ${disp}`
-      ctx.fillText(m.dateShort, 266, 851)
-      if (icon) {
-        const size = 88, r = 20
-        const ix = 128 + (W - 256) - 28 - size, iy = 750 + (118 - size) / 2
-        ctx.save()
-        rr(ctx, 128, 750, W - 256, 118, 26); ctx.clip()
-        ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4
-        rr(ctx, ix, iy, size, size, r)
-        ctx.fillStyle = '#0c79ff'; ctx.fill()
-        ctx.restore()
-        ctx.save()
-        rr(ctx, ix, iy, size, size, r); ctx.clip()
-        ctx.drawImage(icon, ix, iy, size, size)
-        ctx.restore()
-        rr(ctx, ix, iy, size, size, r)
-        ctx.strokeStyle = 'rgba(255,255,255,0.34)'; ctx.lineWidth = 1.5; ctx.stroke()
-      }
-    }
-
     const stat = (x, y, value, label) => {
       ctx.fillStyle = '#fcf0f3'; ctx.font = `800 84px ${disp}`
       ctx.fillText(value, x, y)
       ctx.fillStyle = '#d6b9c1'; ctx.font = `500 30px ${disp}`
       ctx.fillText(label, x, y + 44)
     }
-    stat(128, 952, n(s.activeDays), 'active days')
-    stat(590, 952, n(s.streak), 'day streak')
-    stat(128, 1118, n(s.projects), s.projects === 1 ? 'project' : 'projects')
-    stat(590, 1118, n(s.fourth.value), s.fourth.label)
+    stat(128, 868, n(s.activeDays), 'active days')
+    stat(590, 868, n(s.streak), 'day streak')
+    stat(128, 1034, n(s.projects), s.projects === 1 ? 'project' : 'projects')
+    stat(590, 1034, n(s.fourth.value), s.fourth.label)
 
     // month sparkline
-    const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1332, maxH = 90
+    const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1253, maxH = 90
     for (let i = 0; i < 12; i++) {
       const h = Math.max(4, (MONTHS[i] / maxMonth) * maxH)
       ctx.fillStyle = i === s.topMonthIndex ? '#ff8aa3' : 'rgba(255,255,255,0.32)'
@@ -283,18 +235,18 @@
     }
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
-    ctx.fillText('TOP PROJECT', 128, 1428)
+    ctx.fillText('TOP PROJECT', 128, 1353)
     ctx.fillStyle = '#fcf0f3'
     fitSize(s.topProject, 700, 62, W - 256)
-    ctx.fillText(s.topProject, 128, 1498)
+    ctx.fillText(s.topProject, 128, 1423)
     ctx.fillStyle = '#d6b9c1'; ctx.font = `500 32px ${disp}`
-    ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1552)
+    ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1477)
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
-    ctx.fillText('TOP LANGUAGE', 128, 1626)
+    ctx.fillText('TOP LANGUAGE', 128, 1581)
     ctx.fillStyle = '#fcf0f3'
     fitSize(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 700, 54, W - 256)
-    ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1688)
+    ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1643)
 
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
     ctx.beginPath(); ctx.moveTo(128, 1730); ctx.lineTo(W - 128, 1730); ctx.stroke()
@@ -316,11 +268,9 @@
     ta.remove()
   }
 
-  async function downloadCard() {
+  function downloadCard() {
     const canvas = document.getElementById('wr-canvas')
     if (!canvas) return
-    await loadPijarIcon()
-    if (stats) drawCard(canvas, stats, pijarIcon)
     const save = (blob) => {
       if (!blob) { flash('Could not make the card — try Share.'); return }
       const a = document.createElement('a')
@@ -339,8 +289,6 @@
     const url = shareUrl()
     const year = stats ? stats.year : 2026
     const text = `My ${year} in work, wrapped: ${n(stats.commits)} commits, ${stats.projects} ${stats.projects === 1 ? 'project' : 'projects'}, ${stats.activeDays} active days.`
-    await loadPijarIcon()
-    if (canvas && stats) drawCard(canvas, stats, pijarIcon)
     try {
       if (canvas && navigator.canShare) {
         const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'))
@@ -369,9 +317,8 @@
 
   const canvas = document.getElementById('wr-canvas')
   if (canvas && stats) {
-    const draw = () => { try { drawCard(canvas, stats, pijarIcon) } catch {} }
+    const draw = () => { try { drawCard(canvas, stats) } catch {} }
     draw()
-    loadPijarIcon().then(() => draw())
     if (document.fonts && document.fonts.load) {
       Promise.all([
         document.fonts.load('800 228px "Bricolage Grotesque"'),
