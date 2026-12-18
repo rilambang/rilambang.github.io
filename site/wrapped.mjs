@@ -42,6 +42,14 @@ export const WRAPPED = {
   figures: 38,
   siteCommits: 67,
   siteAsOf: 'rilambang.github.io/wrapped/',
+  milestone: {
+    rank: 3,
+    ipadRank: 6,
+    date: '29 September 2026',
+    dateShort: '29 Sep 2026',
+    source: 'Sensor Tower',
+    sourceUrl: 'https://app.sensortower.com/overview/6746177919?country=ID',
+  },
 }
 
 export const WRAPPED_YEARS = [2022, 2023, 2024, 2025, 2026]
@@ -262,6 +270,7 @@ export function wrappedBody(root = '../', isRoot = true) {
     fourth: { value: W.posts, label: 'posts' },
     months: W.months,
     topMonthIndex: 9,
+    milestone: W.milestone,
     dateLabel: '2026, so far · 18 Dec 2026',
     url: W.siteAsOf,
   }
@@ -316,6 +325,19 @@ export function wrappedBody(root = '../', isRoot = true) {
           <span>84% of your commits</span><span>Jan → Dec</span>
         </div>
         <a class="wr-link rv" style="--d:.32s" href="${root}#work">PIJAR on rilambang.com →</a>`,
+    },
+    {
+      dur: 7000,
+      label: 'App Store milestone',
+      html: `
+        <p class="wr-kicker rv">App Store · Indonesia</p>
+        <p class="wr-big rv" style="--d:.06s">#${W.milestone.rank}</p>
+        <h2 class="wr-title wr-title--sm rv" style="--d:.12s">in Education.</h2>
+        <p class="wr-sub rv" style="--d:.18s">Sensor Tower's ranking history puts PIJAR at No.&nbsp;${W.milestone.rank} on Indonesia's free Education chart for iPhone on ${esc(W.milestone.date)}. It also reached No.&nbsp;${W.milestone.ipadRank} on iPad that day.</p>
+        <div class="wr-pills rv" style="--d:.26s">
+          <span>#${W.milestone.rank} · iPhone</span><span>#${W.milestone.ipadRank} · iPad</span><span>${esc(W.milestone.dateShort)}</span>
+        </div>
+        <a class="wr-link rv" style="--d:.32s" href="${W.milestone.sourceUrl}" target="_blank" rel="noopener">Sensor Tower category rankings →</a>`,
     },
     {
       dur: 7800,
@@ -432,7 +454,7 @@ export function wrappedBody(root = '../', isRoot = true) {
         <p class="wr-kicker rv">2026, in one card</p>
         <h2 class="wr-title wr-title--sm rv" style="--d:.05s">Take the year with you.</h2>
         <div class="wr-share rv" style="--d:.1s">
-          <canvas id="wr-canvas" class="wr-canvas" width="1080" height="1920" aria-label="Share card: ${n(W.commits)} commits, ${W.projects} projects, ${W.activeDays} active days, ${W.longestStreak}-day streak, top project ${esc(W.ranked[0].name)}, top language Swift."></canvas>
+          <canvas id="wr-canvas" class="wr-canvas" width="1080" height="1920" aria-label="Share card: ${n(W.commits)} commits, ${W.projects} projects, ${W.activeDays} active days, ${W.longestStreak}-day streak, top project ${esc(W.ranked[0].name)}, top language Swift, No. ${W.milestone.rank} in Education on ${esc(W.milestone.dateShort)}."></canvas>
           <div class="wr-share__copy">
             <p class="wr-sub wr-sub--small">A story card for your camera roll or a chat.</p>
             <div class="wr-share__actions wr__no-nav">
@@ -441,7 +463,7 @@ export function wrappedBody(root = '../', isRoot = true) {
               <button type="button" class="wr-btn" id="wr-copy">Copy link</button>
             </div>
             <p class="wr-status" id="wr-status" role="status" aria-live="polite"></p>
-            <noscript><p class="wr-note">${n(W.commits)} commits · ${W.projects} projects · ${W.activeDays} active days · ${W.longestStreak}-day streak · top project ${esc(W.ranked[0].name)} · top language Swift.</p></noscript>
+            <noscript><p class="wr-note">${n(W.commits)} commits · ${W.projects} projects · ${W.activeDays} active days · ${W.longestStreak}-day streak · top project ${esc(W.ranked[0].name)} · top language Swift · No. ${W.milestone.rank} in Education (${esc(W.milestone.dateShort)}).</p></noscript>
           </div>
         </div>
         <p class="wr-note rv" style="--d:.24s">Built from 2026 git history, 5 Jan – 18 Dec. No analytics, no tracking.</p>

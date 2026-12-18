@@ -213,7 +213,22 @@
     ctx.fillText(`commits in ${s.year}`, 128, 700)
 
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
-    ctx.beginPath(); ctx.moveTo(128, 750); ctx.lineTo(W - 128, 750); ctx.stroke()
+    ctx.beginPath(); ctx.moveTo(128, 730); ctx.lineTo(W - 128, 730); ctx.stroke()
+
+    if (s.milestone) {
+      const m = s.milestone
+      rr(ctx, 128, 750, W - 256, 118, 26)
+      ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fill()
+      ctx.strokeStyle = 'rgba(255,138,163,0.5)'; ctx.lineWidth = 2; ctx.stroke()
+      ctx.fillStyle = '#ff8aa3'; ctx.font = `800 64px ${disp}`
+      ctx.fillText(`#${m.rank}`, 156, 828)
+      ctx.fillStyle = '#fcf0f3'; ctx.font = `700 36px ${disp}`
+      ctx.fillText('in Education', 266, 794)
+      ctx.fillStyle = '#d6b9c1'; ctx.font = `500 23px ${disp}`
+      ctx.fillText('Indonesia App Store · iPhone', 266, 826)
+      ctx.font = `500 21px ${disp}`
+      ctx.fillText(`${m.dateShort} · ${m.source}`, 266, 854)
+    }
 
     const stat = (x, y, value, label) => {
       ctx.fillStyle = '#fcf0f3'; ctx.font = `800 84px ${disp}`
@@ -221,13 +236,13 @@
       ctx.fillStyle = '#d6b9c1'; ctx.font = `500 30px ${disp}`
       ctx.fillText(label, x, y + 44)
     }
-    stat(128, 872, n(s.activeDays), 'active days')
-    stat(590, 872, n(s.streak), 'day streak')
-    stat(128, 1068, n(s.projects), s.projects === 1 ? 'project' : 'projects')
-    stat(590, 1068, n(s.fourth.value), s.fourth.label)
+    stat(128, 952, n(s.activeDays), 'active days')
+    stat(590, 952, n(s.streak), 'day streak')
+    stat(128, 1118, n(s.projects), s.projects === 1 ? 'project' : 'projects')
+    stat(590, 1118, n(s.fourth.value), s.fourth.label)
 
     // month sparkline
-    const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1344, maxH = 132
+    const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1332, maxH = 90
     for (let i = 0; i < 12; i++) {
       const h = Math.max(4, (MONTHS[i] / maxMonth) * maxH)
       ctx.fillStyle = i === s.topMonthIndex ? '#ff8aa3' : 'rgba(255,255,255,0.32)'
@@ -236,26 +251,26 @@
     }
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
-    ctx.fillText('TOP PROJECT', 128, 1448)
+    ctx.fillText('TOP PROJECT', 128, 1428)
     ctx.fillStyle = '#fcf0f3'
     fitSize(s.topProject, 700, 62, W - 256)
-    ctx.fillText(s.topProject, 128, 1522)
+    ctx.fillText(s.topProject, 128, 1498)
     ctx.fillStyle = '#d6b9c1'; ctx.font = `500 32px ${disp}`
-    ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1578)
+    ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1552)
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
-    ctx.fillText('TOP LANGUAGE', 128, 1652)
+    ctx.fillText('TOP LANGUAGE', 128, 1626)
     ctx.fillStyle = '#fcf0f3'
     fitSize(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 700, 54, W - 256)
-    ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1714)
+    ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1688)
 
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
-    ctx.beginPath(); ctx.moveTo(128, 1758); ctx.lineTo(W - 128, 1758); ctx.stroke()
+    ctx.beginPath(); ctx.moveTo(128, 1730); ctx.lineTo(W - 128, 1730); ctx.stroke()
     ctx.fillStyle = '#d6b9c1'; ctx.font = `500 26px ${disp}`
     ctx.textAlign = 'left'
-    ctx.fillText(s.dateLabel, 128, 1808)
+    ctx.fillText(s.dateLabel, 128, 1782)
     ctx.textAlign = 'right'
-    ctx.fillText('NO ANALYTICS', W - 128, 1808)
+    ctx.fillText('NO ANALYTICS', W - 128, 1782)
     ctx.textAlign = 'left'
   }
 
