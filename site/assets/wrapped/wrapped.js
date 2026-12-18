@@ -193,7 +193,7 @@
     ctx.textAlign = 'left'
     ctx.fillStyle = '#ff8aa3'
     ctx.font = `600 30px ${disp}`
-    ctx.fillText('RILAMBANG.COM', 128, 168)
+    ctx.fillText('IN WORK', 128, 168)
     ctx.textAlign = 'right'
     ctx.fillText(`${s.year} WRAPPED`, W - 128, 168)
     ctx.textAlign = 'left'
@@ -255,8 +255,7 @@
     ctx.textAlign = 'left'
     ctx.fillText(s.dateLabel, 128, 1808)
     ctx.textAlign = 'right'
-    fitSize(s.url, 500, 26, 440)
-    ctx.fillText(s.url, W - 128, 1808)
+    ctx.fillText('NO ANALYTICS', W - 128, 1808)
     ctx.textAlign = 'left'
   }
 
