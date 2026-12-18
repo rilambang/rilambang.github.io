@@ -13,6 +13,23 @@
   const stats = statsEl ? JSON.parse(statsEl.textContent) : null
   const last = slides.length - 1
   const n = (x) => Math.round(x).toLocaleString('en-US')
+  const scriptEl = document.currentScript || document.querySelector('script[src*="assets/wrapped/wrapped.js"]')
+  const ICON_SRC = new URL('pijar-icon.jpg', scriptEl ? scriptEl.src : location.href).href
+  let pijarIcon = null
+  let iconPromise = null
+  function loadPijarIcon() {
+    if (pijarIcon) return Promise.resolve(pijarIcon)
+    if (!iconPromise) {
+      iconPromise = new Promise((resolve) => {
+        const img = new Image()
+        img.decoding = 'async'
+        img.onload = () => { pijarIcon = img; resolve(img) }
+        img.onerror = () => resolve(null)
+        img.src = ICON_SRC
+      })
+    }
+    return iconPromise
+  }
 
   let cur = 0
   let elapsed = 0
@@ -153,7 +170,7 @@
     }
   }
 
-  function drawCard(canvas, s) {
+  function drawCard(canvas, s, icon) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     const W = canvas.width, H = canvas.height
@@ -226,7 +243,22 @@
       ctx.fillStyle = '#d6b9c1'; ctx.font = `500 23px ${disp}`
       ctx.fillText('Indonesia App Store · iPhone', 266, 826)
       ctx.font = `500 21px ${disp}`
-      ctx.fillText(`${m.dateShort} · ${m.source}`, 266, 854)
+      ctx.fillText(m.dateShort, 266, 854)
+      if (icon) {
+        const size = 88, r = 20
+        const ix = 128 + (W - 256) - 24 - size, iy = 750 + (118 - size) / 2
+        ctx.save()
+        ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6
+        rr(ctx, ix, iy, size, size, r)
+        ctx.fillStyle = '#0c79ff'; ctx.fill()
+        ctx.restore()
+        ctx.save()
+        rr(ctx, ix, iy, size, size, r); ctx.clip()
+        ctx.drawImage(icon, ix, iy, size, size)
+        ctx.restore()
+        rr(ctx, ix, iy, size, size, r)
+        ctx.strokeStyle = 'rgba(255,255,255,0.34)'; ctx.lineWidth = 1.5; ctx.stroke()
+      }
     }
 
     const stat = (x, y, value, label) => {
@@ -283,9 +315,11 @@
     ta.remove()
   }
 
-  function downloadCard() {
+  async function downloadCard() {
     const canvas = document.getElementById('wr-canvas')
     if (!canvas) return
+    await loadPijarIcon()
+    if (stats) drawCard(canvas, stats, pijarIcon)
     const save = (blob) => {
       if (!blob) { flash('Could not make the card — try Share.'); return }
       const a = document.createElement('a')
@@ -304,6 +338,8 @@
     const url = shareUrl()
     const year = stats ? stats.year : 2026
     const text = `My ${year} in work, wrapped: ${n(stats.commits)} commits, ${stats.projects} ${stats.projects === 1 ? 'project' : 'projects'}, ${stats.activeDays} active days.`
+    await loadPijarIcon()
+    if (canvas && stats) drawCard(canvas, stats, pijarIcon)
     try {
       if (canvas && navigator.canShare) {
         const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'))
@@ -332,8 +368,9 @@
 
   const canvas = document.getElementById('wr-canvas')
   if (canvas && stats) {
-    const draw = () => { try { drawCard(canvas, stats) } catch {} }
+    const draw = () => { try { drawCard(canvas, stats, pijarIcon) } catch {} }
     draw()
+    loadPijarIcon().then(() => draw())
     if (document.fonts && document.fonts.load) {
       Promise.all([
         document.fonts.load('800 228px "Bricolage Grotesque"'),
