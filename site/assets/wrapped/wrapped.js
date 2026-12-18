@@ -158,8 +158,17 @@
     if (!ctx) return
     const W = canvas.width, H = canvas.height
     const disp = '"Bricolage Grotesque", system-ui, -apple-system, sans-serif'
-    const MONTHS = [25, 2, 11, 13, 28, 14, 23, 23, 74, 1339, 426, 283]
-    const maxMonth = 1339
+    const MONTHS = s.months
+    const maxMonth = Math.max(...MONTHS)
+    const fitSize = (text, weight, size, maxW) => {
+      let fs = size
+      while (fs > 30) {
+        ctx.font = `${weight} ${fs}px ${disp}`
+        if (ctx.measureText(text).width <= maxW) break
+        fs -= 2
+      }
+      ctx.font = `${weight} ${fs}px ${disp}`
+    }
 
     ctx.clearRect(0, 0, W, H)
     ctx.fillStyle = '#12050a'; ctx.fillRect(0, 0, W, H)
@@ -186,7 +195,7 @@
     ctx.font = `600 30px ${disp}`
     ctx.fillText('RILAMBANG.COM', 128, 168)
     ctx.textAlign = 'right'
-    ctx.fillText('2026 WRAPPED', W - 128, 168)
+    ctx.fillText(`${s.year} WRAPPED`, W - 128, 168)
     ctx.textAlign = 'left'
 
     ctx.fillStyle = '#fcf0f3'
@@ -201,7 +210,7 @@
     ctx.fillText(n(s.commits), 120, 626)
     ctx.fillStyle = '#ff8aa3'
     ctx.font = `600 50px ${disp}`
-    ctx.fillText('commits in 2026', 128, 700)
+    ctx.fillText(`commits in ${s.year}`, 128, 700)
 
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
     ctx.beginPath(); ctx.moveTo(128, 750); ctx.lineTo(W - 128, 750); ctx.stroke()
@@ -214,37 +223,40 @@
     }
     stat(128, 872, n(s.activeDays), 'active days')
     stat(590, 872, n(s.streak), 'day streak')
-    stat(128, 1068, n(s.projects), 'projects')
-    stat(590, 1068, n(s.posts), 'posts')
+    stat(128, 1068, n(s.projects), s.projects === 1 ? 'project' : 'projects')
+    stat(590, 1068, n(s.fourth.value), s.fourth.label)
 
     // month sparkline
     const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1344, maxH = 132
     for (let i = 0; i < 12; i++) {
       const h = Math.max(4, (MONTHS[i] / maxMonth) * maxH)
-      ctx.fillStyle = i === 9 ? '#ff8aa3' : 'rgba(255,255,255,0.32)'
+      ctx.fillStyle = i === s.topMonthIndex ? '#ff8aa3' : 'rgba(255,255,255,0.32)'
       rr(ctx, bx + i * (barW + gap), baseY - h, barW, h, 5)
       ctx.fill()
     }
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
     ctx.fillText('TOP PROJECT', 128, 1448)
-    ctx.fillStyle = '#fcf0f3'; ctx.font = `700 62px ${disp}`
+    ctx.fillStyle = '#fcf0f3'
+    fitSize(s.topProject, 700, 62, W - 256)
     ctx.fillText(s.topProject, 128, 1522)
     ctx.fillStyle = '#d6b9c1'; ctx.font = `500 32px ${disp}`
-    ctx.fillText(`${n(s.topProjectCommits)} commits · 84% of the year`, 128, 1578)
+    ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1578)
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
     ctx.fillText('TOP LANGUAGE', 128, 1652)
-    ctx.fillStyle = '#fcf0f3'; ctx.font = `700 54px ${disp}`
+    ctx.fillStyle = '#fcf0f3'
+    fitSize(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 700, 54, W - 256)
     ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1714)
 
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
     ctx.beginPath(); ctx.moveTo(128, 1758); ctx.lineTo(W - 128, 1758); ctx.stroke()
     ctx.fillStyle = '#d6b9c1'; ctx.font = `500 26px ${disp}`
     ctx.textAlign = 'left'
-    ctx.fillText('2026, so far · 18 Dec 2026', 128, 1808)
+    ctx.fillText(s.dateLabel, 128, 1808)
     ctx.textAlign = 'right'
-    ctx.fillText('rilambang.github.io/wrapped', W - 128, 1808)
+    fitSize(s.url, 500, 26, 440)
+    ctx.fillText(s.url, W - 128, 1808)
     ctx.textAlign = 'left'
   }
 
@@ -268,7 +280,7 @@
       if (!blob) { flash('Could not make the card — try Share.'); return }
       const a = document.createElement('a')
       const u = URL.createObjectURL(blob)
-      a.href = u; a.download = 'ilham-2026-wrapped.png'
+      a.href = u; a.download = `ilham-${stats ? stats.year : ''}-wrapped.png`
       document.body.appendChild(a); a.click(); a.remove()
       setTimeout(() => URL.revokeObjectURL(u), 2000)
       flash('Share card downloaded.')
@@ -280,19 +292,20 @@
   async function shareCard() {
     const canvas = document.getElementById('wr-canvas')
     const url = shareUrl()
-    const text = `My 2026 in work, wrapped: ${n(stats.commits)} commits, ${stats.projects} projects, ${stats.posts} posts.`
+    const year = stats ? stats.year : 2026
+    const text = `My ${year} in work, wrapped: ${n(stats.commits)} commits, ${stats.projects} ${stats.projects === 1 ? 'project' : 'projects'}, ${stats.activeDays} active days.`
     try {
       if (canvas && navigator.canShare) {
         const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'))
         if (blob) {
-          const file = new File([blob], 'ilham-2026-wrapped.png', { type: 'image/png' })
+          const file = new File([blob], `ilham-${year}-wrapped.png`, { type: 'image/png' })
           if (navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: '2026 Wrapped', text })
+            await navigator.share({ files: [file], title: `${year} Wrapped`, text })
             flash('Shared.'); return
           }
         }
       }
-      if (navigator.share) { await navigator.share({ title: '2026 Wrapped', text, url }); flash('Shared.'); return }
+      if (navigator.share) { await navigator.share({ title: `${year} Wrapped`, text, url }); flash('Shared.'); return }
       await copyLink()
     } catch (err) {
       if (err && err.name === 'AbortError') return
