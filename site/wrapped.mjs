@@ -54,6 +54,88 @@ export const WRAPPED = {
 
 export const WRAPPED_YEARS = [2022, 2023, 2024, 2025, 2026]
 
+// One palette per Wrapped year. 2026 keeps the site's burgundy glass; each past
+// year gets its own accent and field. Shared by the deck CSS and the share cards.
+export const WRAPPED_THEMES = {
+  2026: {
+    pencil: '#fcf0f3', lead: '#d6b9c1', ink: '#ff8aa3',
+    onInk: '#2a0b18', inkHover: '#ffa8ba',
+    bg0: '#12050a', bg1: '#3b0e20', bg2: '#1a0a10', bg3: '#0a0306',
+    field1: '#2b0b18', field2: '#1a0a10', field3: '#0c0407',
+    glow1: '#ff8aa3', glow2: '#7a1c3a',
+    haloA: 'rgba(255, 138, 163, 0.2)', haloB: 'rgba(122, 28, 58, 0.55)',
+    orbA: 'rgba(255, 138, 163, 0.32)', orbB: 'rgba(122, 28, 58, 0.8)',
+    avatarA: '#ff8aa3', avatarB: '#7a1c3a', avatarInk: '#fff',
+    rule: 'rgba(255, 255, 255, 0.14)', edge: 'rgba(255, 255, 255, 0.16)',
+    card: 'rgba(255, 255, 255, 0.06)', pill: 'rgba(255, 255, 255, 0.08)',
+    linkLine: 'rgba(255, 138, 163, 0.45)', toast: 'rgba(18, 5, 10, 0.92)',
+    pulse: 'rgba(255, 138, 163, 0.55)',
+  },
+  2025: {
+    pencil: '#f5efff', lead: '#cbbce6', ink: '#c3a6ff',
+    onInk: '#1f0f42', inkHover: '#d3bcff',
+    bg0: '#080416', bg1: '#2d1959', bg2: '#180e36', bg3: '#060310',
+    field1: '#2d1959', field2: '#180e36', field3: '#060310',
+    glow1: '#c3a6ff', glow2: '#5b2fa8',
+    haloA: 'rgba(195, 166, 255, 0.2)', haloB: 'rgba(91, 47, 168, 0.58)',
+    orbA: 'rgba(195, 166, 255, 0.3)', orbB: 'rgba(91, 47, 168, 0.8)',
+    avatarA: '#d3bcff', avatarB: '#9571e2', avatarInk: '#1f0f42',
+    rule: 'rgba(195, 166, 255, 0.23)', edge: 'rgba(195, 166, 255, 0.23)',
+    card: 'rgba(195, 166, 255, 0.08)', pill: 'rgba(195, 166, 255, 0.11)',
+    linkLine: 'rgba(195, 166, 255, 0.45)', toast: 'rgba(8, 4, 22, 0.94)',
+    pulse: 'rgba(195, 166, 255, 0.55)',
+  },
+  2024: {
+    pencil: '#eef4ff', lead: '#b9c5e6', ink: '#7cc4ff',
+    onInk: '#061a36', inkHover: '#9bd3ff',
+    bg0: '#050b1c', bg1: '#182b66', bg2: '#0d1738', bg3: '#030714',
+    field1: '#182b66', field2: '#0d1738', field3: '#030714',
+    glow1: '#7cc4ff', glow2: '#2747a8',
+    haloA: 'rgba(124, 196, 255, 0.2)', haloB: 'rgba(39, 71, 168, 0.58)',
+    orbA: 'rgba(124, 196, 255, 0.3)', orbB: 'rgba(39, 71, 168, 0.8)',
+    avatarA: '#9bd3ff', avatarB: '#4b94e8', avatarInk: '#061a36',
+    rule: 'rgba(124, 196, 255, 0.23)', edge: 'rgba(124, 196, 255, 0.23)',
+    card: 'rgba(124, 196, 255, 0.08)', pill: 'rgba(124, 196, 255, 0.11)',
+    linkLine: 'rgba(124, 196, 255, 0.45)', toast: 'rgba(5, 11, 28, 0.94)',
+    pulse: 'rgba(124, 196, 255, 0.55)',
+  },
+  2023: {
+    pencil: '#eefbf5', lead: '#b4d2c6', ink: '#58e6b8',
+    onInk: '#04251c', inkHover: '#7eedc8',
+    bg0: '#04120f', bg1: '#0b332b', bg2: '#08201c', bg3: '#020b09',
+    field1: '#0b332b', field2: '#08201c', field3: '#020b09',
+    glow1: '#58e6b8', glow2: '#156b58',
+    haloA: 'rgba(88, 230, 184, 0.2)', haloB: 'rgba(21, 107, 88, 0.6)',
+    orbA: 'rgba(88, 230, 184, 0.3)', orbB: 'rgba(21, 107, 88, 0.8)',
+    avatarA: '#7eedc8', avatarB: '#39bf9b', avatarInk: '#04251c',
+    rule: 'rgba(88, 230, 184, 0.22)', edge: 'rgba(88, 230, 184, 0.22)',
+    card: 'rgba(88, 230, 184, 0.07)', pill: 'rgba(88, 230, 184, 0.1)',
+    linkLine: 'rgba(88, 230, 184, 0.45)', toast: 'rgba(4, 18, 15, 0.94)',
+    pulse: 'rgba(88, 230, 184, 0.55)',
+  },
+  2022: {
+    pencil: '#fdf1e1', lead: '#d9c0a3', ink: '#ffb45c',
+    onInk: '#2a1404', inkHover: '#ffc57d',
+    bg0: '#140a04', bg1: '#3a1b08', bg2: '#1c0d06', bg3: '#0b0502',
+    field1: '#3a1b08', field2: '#1c0d06', field3: '#0b0502',
+    glow1: '#ffb45c', glow2: '#9a4612',
+    haloA: 'rgba(255, 180, 92, 0.2)', haloB: 'rgba(154, 70, 18, 0.55)',
+    orbA: 'rgba(255, 180, 92, 0.32)', orbB: 'rgba(154, 70, 18, 0.8)',
+    avatarA: '#ffc57d', avatarB: '#c97624', avatarInk: '#2a1404',
+    rule: 'rgba(255, 180, 92, 0.24)', edge: 'rgba(255, 180, 92, 0.24)',
+    card: 'rgba(255, 180, 92, 0.08)', pill: 'rgba(255, 180, 92, 0.11)',
+    linkLine: 'rgba(255, 180, 92, 0.45)', toast: 'rgba(22, 11, 4, 0.94)',
+    pulse: 'rgba(255, 180, 92, 0.55)',
+  },
+}
+
+const themeVars = (year) => {
+  const T = WRAPPED_THEMES[year] || WRAPPED_THEMES[2026]
+  return Object.entries(T)
+    .map(([k, v]) => `--wp-${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`).replace(/([a-z])(\d)/g, '$1-$2')}:${v}`)
+    .join(';')
+}
+
 // Same repo scan as 2026, grouped by public project or generic layer so no
 // internal module or tool names reach the page.
 export const WRAPPED_PAST = {
@@ -188,7 +270,7 @@ function deck({ year, slides, stats, root, isRoot }) {
       </article>`).join('')
 
   return `
-<div class="wr" id="wr" data-total="${slides.length}" data-year="${year}">
+<div class="wr" id="wr" data-total="${slides.length}" data-year="${year}" style="${themeVars(year)}">
   <div class="wr__prog" role="group" aria-label="Slides">${segments}</div>
   <header class="wr__top">
     <a class="wr__who" href="${root}" aria-label="Ilham Rilambang — back to rilambang.com">

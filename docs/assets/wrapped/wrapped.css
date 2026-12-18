@@ -1,4 +1,6 @@
-/* 2026 Wrapped — a story deck inside a burgundy glass card.
+/* Wrapped — a story deck inside a glass card, with a per-year palette from
+   WRAPPED_THEMES. 2026 keeps the site burgundy; past years override the
+   --wp-* tokens inline on #wr.
    Everything is static: CSS handles the look and reveals, wrapped.js adds
    tap/swipe/keyboard, autoplay and the share card. No analytics, no tracking. */
 html.js, html.js body.wrapped-page { height: 100%; overflow: hidden; }
@@ -7,8 +9,17 @@ body.wrapped-page > main { width: 100%; display: flex; justify-content: center; 
 
 .wr {
   --wp-pencil: #fcf0f3; --wp-lead: #d6b9c1; --wp-ink: #ff8aa3;
-  --wp-rule: rgba(255, 255, 255, 0.14); --wp-panel: rgba(255, 255, 255, 0.07);
-  --wp-edge: rgba(255, 255, 255, 0.16);
+  --wp-on-ink: #2a0b18; --wp-ink-hover: #ffa8ba;
+  --wp-bg-0: #12050a; --wp-bg-1: #3b0e20; --wp-bg-2: #1a0a10; --wp-bg-3: #0a0306;
+  --wp-field-1: #2b0b18; --wp-field-2: #1a0a10; --wp-field-3: #0c0407;
+  --wp-glow-1: #ff8aa3; --wp-glow-2: #7a1c3a;
+  --wp-halo-a: rgba(255, 138, 163, 0.2); --wp-halo-b: rgba(122, 28, 58, 0.55);
+  --wp-orb-a: rgba(255, 138, 163, 0.32); --wp-orb-b: rgba(122, 28, 58, 0.8);
+  --wp-avatar-a: #ff8aa3; --wp-avatar-b: #7a1c3a; --wp-avatar-ink: #fff;
+  --wp-rule: rgba(255, 255, 255, 0.14); --wp-edge: rgba(255, 255, 255, 0.16);
+  --wp-card: rgba(255, 255, 255, 0.06); --wp-pill: rgba(255, 255, 255, 0.08);
+  --wp-link-line: rgba(255, 138, 163, 0.45); --wp-toast: rgba(18, 5, 10, 0.92);
+  --wp-pulse: rgba(255, 138, 163, 0.55);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -17,9 +28,9 @@ body.wrapped-page > main { width: 100%; display: flex; justify-content: center; 
   overflow: hidden;
   color: var(--wp-pencil);
   background:
-    radial-gradient(120% 80% at 88% -4%, rgba(255, 138, 163, 0.2), transparent 55%),
-    radial-gradient(100% 75% at 4% 104%, rgba(122, 28, 58, 0.55), transparent 62%),
-    linear-gradient(165deg, #2b0b18, #1a0a10 48%, #0c0407);
+    radial-gradient(120% 80% at 88% -4%, var(--wp-halo-a), transparent 55%),
+    radial-gradient(100% 75% at 4% 104%, var(--wp-halo-b), transparent 62%),
+    linear-gradient(165deg, var(--wp-field-1), var(--wp-field-2) 48%, var(--wp-field-3));
   font-family: var(--display);
   isolation: isolate;
 }
@@ -27,8 +38,8 @@ body.wrapped-page > main { width: 100%; display: flex; justify-content: center; 
   content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none;
   filter: blur(46px); will-change: transform;
 }
-.wr::before { width: 300px; height: 300px; right: -110px; top: 12%; background: radial-gradient(circle, rgba(255, 138, 163, 0.32), transparent 68%); }
-.wr::after { width: 340px; height: 340px; left: -140px; bottom: -90px; background: radial-gradient(circle, rgba(122, 28, 58, 0.8), transparent 68%); }
+.wr::before { width: 300px; height: 300px; right: -110px; top: 12%; background: radial-gradient(circle, var(--wp-orb-a), transparent 68%); }
+.wr::after { width: 340px; height: 340px; left: -140px; bottom: -90px; background: radial-gradient(circle, var(--wp-orb-b), transparent 68%); }
 @media (min-width: 600px) and (min-height: 720px) {
   .wr {
     height: min(820px, calc(100dvh - 36px));
@@ -50,12 +61,12 @@ body.wrapped-page > main { width: 100%; display: flex; justify-content: center; 
 .wr__years { display: flex; align-items: center; gap: 2px; }
 .wr__year { padding: 5px 6px; border-radius: 999px; font: 600 11.5px/1 var(--display); color: var(--wp-lead); text-decoration: none; transition: background 0.2s, color 0.2s; }
 .wr__year:hover { background: rgba(255, 255, 255, 0.1); color: var(--wp-pencil); }
-.wr__year.is-current { background: var(--wp-ink); color: #2a0b18; }
+.wr__year.is-current { background: var(--wp-ink); color: var(--wp-on-ink); }
 .wr__who { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--wp-pencil); text-decoration: none; font: 600 14px/1.15 var(--display); }
 .wr__who:hover { color: var(--wp-pencil); }
 .wr__who-t { white-space: nowrap; }
 @media (max-width: 375px) { .wr__who-t { display: none; } }
-.wr__avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, #ff8aa3, #7a1c3a); color: #fff; font: 800 12px var(--display); letter-spacing: 0.02em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.wr__avatar { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: linear-gradient(145deg, var(--wp-avatar-a), var(--wp-avatar-b)); color: var(--wp-avatar-ink); font: 800 12px var(--display); letter-spacing: 0.02em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5); }
 .wr__who-t small { display: block; margin-top: 1px; font: 500 11.5px var(--display); color: var(--wp-lead); letter-spacing: 0.02em; }
 .wr__pause { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--wp-edge); background: rgba(255, 255, 255, 0.07); color: var(--wp-pencil); display: grid; place-items: center; cursor: pointer; transition: background 0.2s, opacity 0.25s; }
 .wr__pause:hover { background: rgba(255, 255, 255, 0.14); }
@@ -98,7 +109,7 @@ html:not(.js) .wr-canvas { display: none; }
 .wr-big {
   margin: 0; font: 800 clamp(66px, 20vw, 118px)/0.88 var(--display); letter-spacing: -0.06em;
   font-variant-numeric: tabular-nums;
-  background: linear-gradient(105deg, #fff 12%, #ff8aa3 96%);
+  background: linear-gradient(105deg, #fff 12%, var(--wp-ink) 96%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-right: 0.06em;
 }
@@ -108,8 +119,8 @@ html:not(.js) .wr-canvas { display: none; }
 .wr-sub--small { font-size: 14.5px; line-height: 1.5; }
 .wr-note { margin: 0; font: 500 12.5px/1.45 var(--display); color: var(--wp-lead); }
 .wr-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.wr-pills span { padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--wp-rule); font: 600 12.5px/1.2 var(--display); color: var(--wp-pencil); }
-.wr-link { align-self: flex-start; font: 600 14.5px/1.3 var(--display); color: var(--wp-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: rgba(255, 138, 163, 0.45); text-underline-offset: 3px; }
+.wr-pills span { padding: 5px 11px; border-radius: 999px; background: var(--wp-pill); border: 1px solid var(--wp-rule); font: 600 12.5px/1.2 var(--display); color: var(--wp-pencil); }
+.wr-link { align-self: flex-start; font: 600 14.5px/1.3 var(--display); color: var(--wp-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-decoration-color: var(--wp-link-line); text-underline-offset: 3px; }
 .wr-link:hover { color: var(--wp-pencil); }
 .wr-tap { display: flex; align-items: center; gap: 9px; margin: 4px 0 0; font: 500 13px/1.3 var(--display); color: var(--wp-lead); }
 .wr-tap__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wp-ink); animation: wr-pulse 2.2s ease-out infinite; }
@@ -117,7 +128,7 @@ html:not(.js) .wr-canvas { display: none; }
 
 /* stats tiles */
 .wr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.wr-stats div { padding: 11px 8px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--wp-rule); text-align: center; }
+.wr-stats div { padding: 11px 8px; border-radius: 16px; background: var(--wp-card); border: 1px solid var(--wp-rule); text-align: center; }
 .wr-stats strong { display: block; font: 800 clamp(19px, 5.6vw, 26px)/1.05 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .wr-stats span { display: block; margin-top: 4px; font: 500 10.5px/1.25 var(--display); color: var(--wp-lead); }
 
@@ -161,7 +172,7 @@ html:not(.js) .wr-canvas { display: none; }
 
 /* side quests cards */
 .wr-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 2px; }
-.wr-card { display: flex; flex-direction: column; gap: 3px; padding: 12px 13px; border-radius: 18px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--wp-rule); }
+.wr-card { display: flex; flex-direction: column; gap: 3px; padding: 12px 13px; border-radius: 18px; background: var(--wp-card); border: 1px solid var(--wp-rule); }
 .wr-card strong { font: 800 32px/1 var(--display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .wr-card__tag { font: 600 10px/1.25 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--wp-ink); }
 .wr-card__meta { font: 500 11px/1.3 var(--display); color: var(--wp-lead); }
@@ -180,14 +191,14 @@ html:not(.js) .wr-canvas { display: none; }
 
 /* share slide */
 .wr-share { display: flex; align-items: center; gap: 15px; margin: 2px 0; }
-.wr-canvas { flex: none; width: 124px; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; border: 1px solid var(--wp-edge); background: #1a0a10; box-shadow: 0 18px 32px -14px rgba(0, 0, 0, 0.75); display: block; }
+.wr-canvas { flex: none; width: 124px; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; border: 1px solid var(--wp-edge); background: var(--wp-bg-2); box-shadow: 0 18px 32px -14px rgba(0, 0, 0, 0.75); display: block; }
 .wr-share__copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 .wr-share__actions { display: flex; flex-wrap: wrap; gap: 7px; }
-.wr-btn { font: 600 12.5px/1 var(--display); color: var(--wp-pencil); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--wp-edge); border-radius: 999px; padding: 9px 13px; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
+.wr-btn { font: 600 12.5px/1 var(--display); color: var(--wp-pencil); background: var(--wp-pill); border: 1px solid var(--wp-edge); border-radius: 999px; padding: 9px 13px; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.15s; }
 .wr-btn:hover { background: rgba(255, 255, 255, 0.15); }
 .wr-btn:active { transform: scale(0.96); }
-.wr-btn--primary { background: var(--wp-ink); color: #2a0b18; border-color: transparent; font-weight: 700; }
-.wr-btn--primary:hover { background: #ffa8ba; }
+.wr-btn--primary { background: var(--wp-ink); color: var(--wp-on-ink); border-color: transparent; font-weight: 700; }
+.wr-btn--primary:hover { background: var(--wp-ink-hover); }
 .wr-status { margin: 0; min-height: 1.2em; font: 500 12px/1.3 var(--display); color: var(--wp-ink); }
 
 /* footer controls */
@@ -203,7 +214,7 @@ html:not(.js) .wr-canvas { display: none; }
 .wr__count { font: 500 12px var(--display); color: var(--wp-lead); letter-spacing: 0.02em; }
 .wr__count b { color: var(--wp-pencil); font-weight: 700; }
 .wr button:focus-visible, .wr a:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 3px; border-radius: 6px; }
-.wr__toast { position: absolute; z-index: 12; left: 50%; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); max-width: calc(100% - 32px); padding: 9px 14px; border-radius: 999px; background: rgba(18, 5, 10, 0.92); border: 1px solid var(--wp-edge); color: var(--wp-pencil); font: 600 12px/1.25 var(--display); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.wr__toast { position: absolute; z-index: 12; left: 50%; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); max-width: calc(100% - 32px); padding: 9px 14px; border-radius: 999px; background: var(--wp-toast); border: 1px solid var(--wp-edge); color: var(--wp-pencil); font: 600 12px/1.25 var(--display); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
 .wr__toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* motion: clearly felt, never busy */
@@ -219,7 +230,7 @@ html:not(.js) .wr-canvas { display: none; }
 @keyframes wr-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes wr-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes wr-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 0.88; transform: scale(1); } }
-@keyframes wr-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 138, 163, 0.55); } 70% { box-shadow: 0 0 0 11px rgba(255, 138, 163, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 138, 163, 0); } }
+@keyframes wr-pulse { 0% { box-shadow: 0 0 0 0 var(--wp-pulse); } 70% { box-shadow: 0 0 0 11px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 @keyframes wr-drift { to { transform: translate3d(-16px, 20px, 0) scale(1.08); } }
 
 @media (max-height: 700px) {

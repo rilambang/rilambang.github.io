@@ -1,8 +1,31 @@
-// 2026 Wrapped — tap/swipe/keyboard story deck, count-ups, autoplay and the
-// canvas share card. No dependencies, no network calls, no analytics.
+// Wrapped — tap/swipe/keyboard story deck, count-ups, autoplay and the
+// canvas share card. Theme colours come from the --wp-* tokens on #wr.
+// No dependencies, no network calls, no analytics.
 (() => {
   const root = document.getElementById('wr')
   if (!root) return
+  const css = getComputedStyle(root)
+  const cssVar = (name, fallback) => css.getPropertyValue(name).trim() || fallback
+  const hexRgba = (hex, a) => {
+    const h = hex.replace('#', '')
+    const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h
+    const v = parseInt(full, 16)
+    return `rgba(${(v >> 16) & 255},${(v >> 8) & 255},${v & 255},${a})`
+  }
+  const T = {
+    pencil: cssVar('--wp-pencil', '#fcf0f3'),
+    lead: cssVar('--wp-lead', '#d6b9c1'),
+    ink: cssVar('--wp-ink', '#ff8aa3'),
+    bg0: cssVar('--wp-bg-0', '#12050a'),
+    bg1: cssVar('--wp-bg-1', '#3b0e20'),
+    bg2: cssVar('--wp-bg-2', '#1a0a10'),
+    bg3: cssVar('--wp-bg-3', '#0a0306'),
+    glow2: cssVar('--wp-glow-2', '#7a1c3a'),
+    card: cssVar('--wp-card', 'rgba(255, 255, 255, 0.06)'),
+    pill: cssVar('--wp-pill', 'rgba(255, 255, 255, 0.08)'),
+    rule: cssVar('--wp-rule', 'rgba(255, 255, 255, 0.14)'),
+    edge: cssVar('--wp-edge', 'rgba(255, 255, 255, 0.16)'),
+  }
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   const slides = [...root.querySelectorAll('.wr-slide')]
   const segs = [...root.querySelectorAll('.wr__seg')]
@@ -169,17 +192,17 @@
 
   function paintCardBase(ctx, W, H, s) {
     ctx.clearRect(0, 0, W, H)
-    ctx.fillStyle = '#12050a'; ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = T.bg0; ctx.fillRect(0, 0, W, H)
     let g = ctx.createLinearGradient(0, 0, W, H)
-    g.addColorStop(0, '#3b0e20'); g.addColorStop(0.46, '#1a0a10'); g.addColorStop(1, '#0a0306')
+    g.addColorStop(0, T.bg1); g.addColorStop(0.46, T.bg2); g.addColorStop(1, T.bg3)
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
     const orb = (x, y, r, c1, c2) => {
       const rg = ctx.createRadialGradient(x, y, 0, x, y, r)
       rg.addColorStop(0, c1); rg.addColorStop(1, c2)
       ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H)
     }
-    orb(920, 260, 650, 'rgba(255,138,163,0.4)', 'rgba(255,138,163,0)')
-    orb(130, 1680, 720, 'rgba(122,28,58,0.8)', 'rgba(122,28,58,0)')
+    orb(920, 260, 650, hexRgba(T.ink, 0.4), hexRgba(T.ink, 0))
+    orb(130, 1680, 720, hexRgba(T.glow2, 0.8), hexRgba(T.glow2, 0))
 
     rr(ctx, 56, 56, W - 112, H - 112, 56)
     g = ctx.createLinearGradient(56, 56, W - 56, H - 56)
@@ -189,7 +212,7 @@
 
     ctx.textBaseline = 'alphabetic'
     ctx.textAlign = 'left'
-    ctx.fillStyle = '#ff8aa3'
+    ctx.fillStyle = T.ink
     ctx.font = `600 30px ${DISP}`
     ctx.textAlign = 'right'
     ctx.fillText(`${s.year} WRAPPED`, W - 128, 168)
@@ -197,9 +220,9 @@
   }
 
   function paintCardFooter(ctx, W, s) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
+    ctx.strokeStyle = T.edge; ctx.lineWidth = 2
     ctx.beginPath(); ctx.moveTo(128, 1730); ctx.lineTo(W - 128, 1730); ctx.stroke()
-    ctx.fillStyle = '#d6b9c1'; ctx.font = `500 26px ${DISP}`
+    ctx.fillStyle = T.lead; ctx.font = `500 26px ${DISP}`
     ctx.textAlign = 'left'
     ctx.fillText(s.dateLabel, 128, 1782)
     if (s.url) {
@@ -228,27 +251,27 @@
 
     paintCardBase(ctx, W, H, s)
 
-    ctx.fillStyle = '#fcf0f3'
+    ctx.fillStyle = T.pencil
     ctx.font = `700 62px ${DISP}`
     ctx.fillText('Muhammad Ilham', 128, 274)
     ctx.fillText('Rilambang', 128, 342)
 
     ctx.font = `800 228px ${DISP}`
     let g = ctx.createLinearGradient(120, 420, 760, 700)
-    g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ff8aa3')
+    g.addColorStop(0, '#ffffff'); g.addColorStop(1, T.ink)
     ctx.fillStyle = g
     ctx.fillText(n(s.commits), 120, 626)
-    ctx.fillStyle = '#ff8aa3'
+    ctx.fillStyle = T.ink
     ctx.font = `600 50px ${DISP}`
     ctx.fillText(`commits in ${s.year}`, 128, 700)
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
+    ctx.strokeStyle = T.edge; ctx.lineWidth = 2
     ctx.beginPath(); ctx.moveTo(128, 730); ctx.lineTo(W - 128, 730); ctx.stroke()
 
     const stat = (x, y, value, label) => {
-      ctx.fillStyle = '#fcf0f3'; ctx.font = `800 84px ${DISP}`
+      ctx.fillStyle = T.pencil; ctx.font = `800 84px ${DISP}`
       ctx.fillText(value, x, y)
-      ctx.fillStyle = '#d6b9c1'; ctx.font = `500 30px ${DISP}`
+      ctx.fillStyle = T.lead; ctx.font = `500 30px ${DISP}`
       ctx.fillText(label, x, y + 44)
     }
     stat(128, 868, n(s.activeDays), 'active days')
@@ -260,22 +283,22 @@
     const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1253, maxH = 90
     for (let i = 0; i < 12; i++) {
       const h = Math.max(4, (MONTHS[i] / maxMonth) * maxH)
-      ctx.fillStyle = i === s.topMonthIndex ? '#ff8aa3' : 'rgba(255,255,255,0.32)'
+      ctx.fillStyle = i === s.topMonthIndex ? T.ink : 'rgba(255,255,255,0.32)'
       rr(ctx, bx + i * (barW + gap), baseY - h, barW, h, 5)
       ctx.fill()
     }
 
-    ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${DISP}`
+    ctx.fillStyle = T.ink; ctx.font = `600 28px ${DISP}`
     ctx.fillText('TOP PROJECT', 128, 1353)
-    ctx.fillStyle = '#fcf0f3'
+    ctx.fillStyle = T.pencil
     fitSize(s.topProject, 700, 62, W - 256)
     ctx.fillText(s.topProject, 128, 1423)
-    ctx.fillStyle = '#d6b9c1'; ctx.font = `500 32px ${DISP}`
+    ctx.fillStyle = T.lead; ctx.font = `500 32px ${DISP}`
     ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1477)
 
-    ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${DISP}`
+    ctx.fillStyle = T.ink; ctx.font = `600 28px ${DISP}`
     ctx.fillText('TOP LANGUAGE', 128, 1581)
-    ctx.fillStyle = '#fcf0f3'
+    ctx.fillStyle = T.pencil
     fitSize(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 700, 54, W - 256)
     ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1643)
 
@@ -323,7 +346,7 @@
         if (cl.contains('wr-ghost') || cl.contains('wr-tap') || cl.contains('wr-share') || cl.contains('wr-hours__axis')) continue
         if (cl.contains('wr-kicker')) {
           setFont(600, 27)
-          ctx.fillStyle = '#ff8aa3'; ctx.textAlign = 'left'
+          ctx.fillStyle = T.ink; ctx.textAlign = 'left'
           const base = y + 27
           ctx.fillText(rawText(el), x0, base)
           y = base + 52
@@ -340,7 +363,7 @@
             lines = lines.flatMap((line) => wrapLines(line, maxW))
           }
           setFont(700, ts)
-          ctx.fillStyle = '#fcf0f3'; ctx.textAlign = 'left'
+          ctx.fillStyle = T.pencil; ctx.textAlign = 'left'
           const lh = ts * 1.09
           let base = y + ts * 0.82
           for (const line of lines) { ctx.fillText(line, x0, base); base += lh }
@@ -352,7 +375,7 @@
           setFont(800, size)
           const base = y + size * 0.82
           const g = ctx.createLinearGradient(x0, base - size * 0.8, x0 + Math.min(maxW, size * 2), base)
-          g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#ff8aa3')
+          g.addColorStop(0, '#ffffff'); g.addColorStop(1, T.ink)
           ctx.fillStyle = g; ctx.textAlign = 'left'
           ctx.fillText(text, x0 - 6, base)
           y = base + 48
@@ -360,7 +383,7 @@
           const size = cl.contains('wr-sub--small') ? 29 : 31
           const lh = Math.round(size * 1.48)
           setFont(500, size)
-          ctx.fillStyle = '#d6b9c1'; ctx.textAlign = 'left'
+          ctx.fillStyle = T.lead; ctx.textAlign = 'left'
           const lines = wrapLines(rawText(el), maxW)
           let base = y + size
           for (const line of lines) { ctx.fillText(line, x0, base); base += lh }
@@ -375,9 +398,9 @@
               const w = ctx.measureText(item).width + 40
               if (px > x0 && px + w > x0 + maxW) { px = x0; py += h + gy }
               rr(ctx, px, py, w, h, 999)
-              ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill()
-              ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2; ctx.stroke()
-              ctx.fillStyle = '#fcf0f3'; ctx.textAlign = 'left'
+              ctx.fillStyle = T.pill; ctx.fill()
+              ctx.strokeStyle = T.edge; ctx.lineWidth = 2; ctx.stroke()
+              ctx.fillStyle = T.pencil; ctx.textAlign = 'left'
               ctx.fillText(item, px + 20, py + 34)
               px += w + gx
             }
@@ -393,15 +416,15 @@
             tiles.forEach((t, i) => {
               const tx = x0 + i * (tw + gap)
               rr(ctx, tx, y, tw, th, 24)
-              ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill()
-              ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2; ctx.stroke()
+              ctx.fillStyle = T.card; ctx.fill()
+              ctx.strokeStyle = T.rule; ctx.lineWidth = 2; ctx.stroke()
               const vs = cardFit(ctx, t.value, 800, 58, tw - 28, 24)
               setFont(800, vs)
-              ctx.fillStyle = '#fcf0f3'; ctx.textAlign = 'center'
+              ctx.fillStyle = T.pencil; ctx.textAlign = 'center'
               ctx.fillText(t.value, tx + tw / 2, y + 74)
               const ls = t.label.length > 17 ? 20 : 23
               setFont(500, ls)
-              ctx.fillStyle = '#d6b9c1'
+              ctx.fillStyle = T.lead
               const lines = wrapLines(t.label, tw - 24).slice(0, 2)
               let lb = y + 112
               for (const line of lines) { ctx.fillText(line, tx + tw / 2, lb); lb += ls + 5 }
@@ -417,7 +440,7 @@
               const cx = x0 + (i % cols) * (size + gap) + size / 2
               const cy = y + Math.floor(i / cols) * (size + gap) + size / 2
               ctx.beginPath(); ctx.arc(cx, cy, size / 2, 0, Math.PI * 2)
-              ctx.fillStyle = '#ff8aa3'; ctx.globalAlpha = 0.88; ctx.fill(); ctx.globalAlpha = 1
+              ctx.fillStyle = T.ink; ctx.globalAlpha = 0.88; ctx.fill(); ctx.globalAlpha = 1
             }
             y += Math.ceil(count / cols) * (size + gap) - gap + 42
           }
@@ -435,16 +458,16 @@
               const val = +String(row.val).replace(/[^\d]/g, '') || 0
               ctx.textAlign = 'left'
               setFont(600, 22, MONO)
-              ctx.fillStyle = '#d6b9c1'; ctx.fillText(row.n, x0, ry + 32)
+              ctx.fillStyle = T.lead; ctx.fillText(row.n, x0, ry + 32)
               setFont(first ? 700 : 600, first ? 34 : 30)
-              ctx.fillStyle = '#fcf0f3'; ctx.fillText(row.name, x0 + 52, ry + 33)
+              ctx.fillStyle = T.pencil; ctx.fillText(row.name, x0 + 52, ry + 33)
               ctx.textAlign = 'right'
               setFont(600, first ? 28 : 25)
-              ctx.fillStyle = '#d6b9c1'; ctx.fillText(row.val, W - 128, ry + 33)
+              ctx.fillStyle = T.lead; ctx.fillText(row.val, W - 128, ry + 33)
               const tx = x0 + 52, tw = maxW - 52, th = first ? 12 : 9, ty = ry + 54
               rr(ctx, tx, ty, tw, th, 999); ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fill()
               rr(ctx, tx, ty, Math.max(8, tw * val / maxVal), th, 999)
-              ctx.fillStyle = first ? '#ff8aa3' : 'rgba(255,255,255,0.5)'; ctx.fill()
+              ctx.fillStyle = first ? T.ink : 'rgba(255,255,255,0.5)'; ctx.fill()
             })
             ctx.textAlign = 'left'
             y += rows.length * rowH + 22
@@ -458,14 +481,14 @@
             months.forEach((v, i) => {
               const h = Math.max(6, v / maxM * barMax), cx = x0 + i * (cw + gap), isTop = i === top
               rr(ctx, cx, baseY - h, cw, h, 6)
-              ctx.fillStyle = isTop ? '#ff8aa3' : 'rgba(255,255,255,0.32)'; ctx.fill()
+              ctx.fillStyle = isTop ? T.ink : 'rgba(255,255,255,0.32)'; ctx.fill()
               ctx.textAlign = 'center'
               if (isTop) {
-                setFont(700, 24); ctx.fillStyle = '#ff8aa3'
+                setFont(700, 24); ctx.fillStyle = T.ink
                 ctx.fillText(n(v), cx + cw / 2, baseY - h - 14)
               }
               setFont(isTop ? 700 : 500, 22)
-              ctx.fillStyle = isTop ? '#ff8aa3' : '#d6b9c1'
+              ctx.fillStyle = isTop ? T.ink : T.lead
               ctx.fillText(labels[i], cx + cw / 2, baseY + 32)
             })
             ctx.textAlign = 'left'
@@ -483,13 +506,13 @@
               const ry = y + i * rowH, first = i === 0
               const val = +String(row.val).replace(/[^\d]/g, '') || 0
               setFont(600, first ? 32 : 28)
-              ctx.fillStyle = '#fcf0f3'; ctx.textAlign = 'left'
+              ctx.fillStyle = T.pencil; ctx.textAlign = 'left'
               ctx.fillText(row.name, x0, ry + 31)
               const tx = x0 + 200, tw = W - 128 - 90 - tx
               rr(ctx, tx, ry + 18, tw, 12, 999); ctx.fillStyle = 'rgba(255,255,255,0.10)'; ctx.fill()
               rr(ctx, tx, ry + 18, Math.max(8, tw * val / maxVal), 12, 999)
-              ctx.fillStyle = first ? '#ff8aa3' : 'rgba(255,255,255,0.5)'; ctx.fill()
-              setFont(600, 26); ctx.fillStyle = '#d6b9c1'; ctx.textAlign = 'right'
+              ctx.fillStyle = first ? T.ink : 'rgba(255,255,255,0.5)'; ctx.fill()
+              setFont(600, 26); ctx.fillStyle = T.lead; ctx.textAlign = 'right'
               ctx.fillText(row.val, W - 128, ry + 31)
             })
             ctx.textAlign = 'left'
@@ -511,15 +534,15 @@
               if (i && i % 2 === 0) y += ch + gap
               const cx = x0 + (i % 2) * (cw + gap)
               rr(ctx, cx, y, cw, ch, 28)
-              ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill()
-              ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2; ctx.stroke()
-              setFont(600, 20); ctx.fillStyle = '#ff8aa3'; ctx.textAlign = 'left'
+              ctx.fillStyle = T.card; ctx.fill()
+              ctx.strokeStyle = T.rule; ctx.lineWidth = 2; ctx.stroke()
+              setFont(600, 20); ctx.fillStyle = T.ink; ctx.textAlign = 'left'
               ctx.fillText(card.tag.toUpperCase(), cx + 28, y + 48)
-              setFont(800, 64); ctx.fillStyle = '#fcf0f3'
+              setFont(800, 64); ctx.fillStyle = T.pencil
               ctx.fillText(card.value, cx + 28, y + 128)
-              setFont(500, 22); ctx.fillStyle = '#d6b9c1'
+              setFont(500, 22); ctx.fillStyle = T.lead
               ctx.fillText(card.meta, cx + 28, y + 166)
-              setFont(400, 23); ctx.fillStyle = '#d6b9c1'
+              setFont(400, 23); ctx.fillStyle = T.lead
               const lines = wrapLines(card.desc, cw - 56).slice(0, 2)
               let lb = y + 204
               for (const line of lines) { ctx.fillText(line, cx + 28, lb); lb += 31 }
@@ -531,16 +554,16 @@
             wide.forEach((card, i) => {
               const wy = y + i * (wh + 20)
               rr(ctx, x0, wy, maxW, wh, 28)
-              ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill()
-              ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 2; ctx.stroke()
-              setFont(600, 22); ctx.fillStyle = '#ff8aa3'; ctx.textAlign = 'left'
+              ctx.fillStyle = T.card; ctx.fill()
+              ctx.strokeStyle = T.rule; ctx.lineWidth = 2; ctx.stroke()
+              setFont(600, 22); ctx.fillStyle = T.ink; ctx.textAlign = 'left'
               ctx.fillText(card.tag.toUpperCase(), x0 + 32, wy + 58)
-              setFont(400, 23); ctx.fillStyle = '#d6b9c1'
+              setFont(400, 23); ctx.fillStyle = T.lead
               ctx.fillText(card.meta, x0 + 32, wy + 96)
-              setFont(600, 22); ctx.fillStyle = '#d6b9c1'; ctx.textAlign = 'right'
+              setFont(600, 22); ctx.fillStyle = T.lead; ctx.textAlign = 'right'
               ctx.fillText(card.meta2, x0 + maxW - 32, wy + 96)
               const mw = ctx.measureText(card.meta2).width
-              setFont(700, 58); ctx.fillStyle = '#fcf0f3'
+              setFont(700, 58); ctx.fillStyle = T.pencil
               ctx.fillText(card.value, x0 + maxW - 32 - mw - 14, wy + 100)
             })
             ctx.textAlign = 'left'
@@ -554,10 +577,10 @@
             hours.forEach((v, i) => {
               const h = Math.max(4, v / maxH * barMax), cx = x0 + i * (cw + gap)
               rr(ctx, cx, baseY - h, cw, h, 4)
-              ctx.fillStyle = top.has(i) ? '#ff8aa3' : 'rgba(255,255,255,0.3)'; ctx.fill()
+              ctx.fillStyle = top.has(i) ? T.ink : 'rgba(255,255,255,0.3)'; ctx.fill()
             })
             const labels = ['00', '06', '12', '17', '23']
-            setFont(500, 20, MONO); ctx.fillStyle = '#d6b9c1'
+            setFont(500, 20, MONO); ctx.fillStyle = T.lead
             labels.forEach((label, i) => {
               ctx.textAlign = i === 0 ? 'left' : i === labels.length - 1 ? 'right' : 'center'
               ctx.fillText(label, x0 + maxW * i / (labels.length - 1), baseY + 36)
@@ -568,7 +591,7 @@
         } else if (cl.contains('wr-link')) {
           const text = rawText(el)
           if (text) {
-            setFont(600, 28); ctx.fillStyle = '#ff8aa3'; ctx.textAlign = 'left'
+            setFont(600, 28); ctx.fillStyle = T.ink; ctx.textAlign = 'left'
             ctx.fillText(text, x0, y + 28)
             y += 28 + 38
           }
@@ -576,7 +599,7 @@
           const text = rawText(el)
           if (text) {
             const size = 24, lh = 35
-            setFont(500, size); ctx.fillStyle = '#d6b9c1'; ctx.textAlign = 'left'
+            setFont(500, size); ctx.fillStyle = T.lead; ctx.textAlign = 'left'
             const lines = wrapLines(text, maxW)
             let base = y + size
             for (const line of lines) { ctx.fillText(line, x0, base); base += lh }

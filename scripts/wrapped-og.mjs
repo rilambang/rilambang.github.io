@@ -3,7 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
-import { WRAPPED_PAST } from '../site/wrapped.mjs'
+import { WRAPPED_PAST, WRAPPED_THEMES } from '../site/wrapped.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const n = (x) => x.toLocaleString('en-US')
@@ -19,24 +19,25 @@ const OG_SUB = {
 const card = (Y) => {
   const projectWord = Y.projects === 1 ? 'project' : 'projects'
   const repoWord = Y.repos === 1 ? 'repo' : 'repos'
+  const T = WRAPPED_THEMES[Y.year] || WRAPPED_THEMES[2026]
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3b0e20"/>
-      <stop offset="0.48" stop-color="#1a0a10"/>
-      <stop offset="1" stop-color="#0a0306"/>
+      <stop offset="0" stop-color="${T.bg1}"/>
+      <stop offset="0.48" stop-color="${T.bg2}"/>
+      <stop offset="1" stop-color="${T.bg3}"/>
     </linearGradient>
     <radialGradient id="pink" cx="0.86" cy="0.08" r="0.7">
-      <stop offset="0" stop-color="#ff8aa3" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#ff8aa3" stop-opacity="0"/>
+      <stop offset="0" stop-color="${T.ink}" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="${T.ink}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="wine" cx="0.08" cy="0.98" r="0.75">
-      <stop offset="0" stop-color="#7a1c3a" stop-opacity="0.8"/>
-      <stop offset="1" stop-color="#7a1c3a" stop-opacity="0"/>
+      <stop offset="0" stop-color="${T.glow2}" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="${T.glow2}" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fcf0f3"/>
-      <stop offset="1" stop-color="#ff8aa3"/>
+      <stop offset="0" stop-color="${T.pencil}"/>
+      <stop offset="1" stop-color="${T.ink}"/>
     </linearGradient>
     <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/>
@@ -49,21 +50,21 @@ const card = (Y) => {
   <rect width="1200" height="630" fill="url(#wine)"/>
   <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
     <rect x="36" y="36" width="1128" height="558" rx="30" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1.5"/>
-    <text x="82" y="104" font-size="16" font-weight="700" letter-spacing="4" fill="#ff8aa3">RILAMBANG.COM</text>
-    <text x="1118" y="104" font-size="16" font-weight="700" letter-spacing="4" fill="#ff8aa3" text-anchor="end">${Y.year} WRAPPED</text>
-    <text x="82" y="235" font-size="104" font-weight="800" letter-spacing="-4" fill="#fcf0f3">${Y.year}, wrapped.</text>
-    <text x="86" y="294" font-size="28" font-weight="500" fill="#d6b9c1">${esc(OG_SUB[Y.year])}</text>
+    <text x="82" y="104" font-size="16" font-weight="700" letter-spacing="4" fill="${T.ink}">RILAMBANG.COM</text>
+    <text x="1118" y="104" font-size="16" font-weight="700" letter-spacing="4" fill="${T.ink}" text-anchor="end">${Y.year} WRAPPED</text>
+    <text x="82" y="235" font-size="104" font-weight="800" letter-spacing="-4" fill="${T.pencil}">${Y.year}, wrapped.</text>
+    <text x="86" y="294" font-size="28" font-weight="500" fill="${T.lead}">${esc(OG_SUB[Y.year])}</text>
     <text x="86" y="384" font-size="42" font-weight="800" letter-spacing="-1.5" fill="url(#ink)">${n(Y.commits)} commits  ·  ${Y.projects} ${projectWord}  ·  ${Y.repos} ${repoWord}</text>
-    <g font-size="18" font-weight="600" fill="#fcf0f3">
-      <rect x="86" y="428" width="182" height="42" rx="21" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.16"/>
+    <g font-size="18" font-weight="600" fill="${T.pencil}">
+      <rect x="86" y="428" width="182" height="42" rx="21" fill="${T.ink}" fill-opacity="0.10" stroke="${T.ink}" stroke-opacity="0.24"/>
       <text x="105" y="455">${n(Y.activeDays)} active ${Y.activeDays === 1 ? 'day' : 'days'}</text>
-      <rect x="280" y="428" width="156" height="42" rx="21" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.16"/>
+      <rect x="280" y="428" width="156" height="42" rx="21" fill="${T.ink}" fill-opacity="0.10" stroke="${T.ink}" stroke-opacity="0.24"/>
       <text x="299" y="455">${Y.longestStreak}-day streak</text>
-      <rect x="448" y="428" width="218" height="42" rx="21" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.16"/>
+      <rect x="448" y="428" width="218" height="42" rx="21" fill="${T.ink}" fill-opacity="0.10" stroke="${T.ink}" stroke-opacity="0.24"/>
       <text x="467" y="455">${esc(Y.languages[0].name)} · ${n(Y.languages[0].commits)} commits</text>
     </g>
-    <text x="82" y="536" font-size="20" font-weight="700" fill="#fcf0f3">Muhammad Ilham Rilambang</text>
-    <text x="1118" y="536" font-size="14" font-weight="500" letter-spacing="1.5" fill="#d6b9c1" text-anchor="end">${Y.rangePill.toUpperCase()}</text>
+    <text x="82" y="536" font-size="20" font-weight="700" fill="${T.pencil}">Muhammad Ilham Rilambang</text>
+    <text x="1118" y="536" font-size="14" font-weight="500" letter-spacing="1.5" fill="${T.lead}" text-anchor="end">${Y.rangePill.toUpperCase()}</text>
   </g>
 </svg>
 `
