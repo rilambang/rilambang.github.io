@@ -237,18 +237,19 @@
       ctx.fillStyle = 'rgba(255,255,255,0.07)'; ctx.fill()
       ctx.strokeStyle = 'rgba(255,138,163,0.5)'; ctx.lineWidth = 2; ctx.stroke()
       ctx.fillStyle = '#ff8aa3'; ctx.font = `800 64px ${disp}`
-      ctx.fillText(`#${m.rank}`, 156, 828)
+      ctx.fillText(`#${m.rank}`, 156, 830)
       ctx.fillStyle = '#fcf0f3'; ctx.font = `700 36px ${disp}`
-      ctx.fillText('in Education', 266, 794)
+      ctx.fillText('in Education', 266, 791)
       ctx.fillStyle = '#d6b9c1'; ctx.font = `500 23px ${disp}`
-      ctx.fillText('Indonesia App Store · iPhone', 266, 826)
+      ctx.fillText('Indonesia App Store · iPhone', 266, 823)
       ctx.font = `500 21px ${disp}`
-      ctx.fillText(m.dateShort, 266, 854)
+      ctx.fillText(m.dateShort, 266, 851)
       if (icon) {
         const size = 88, r = 20
-        const ix = 128 + (W - 256) - 24 - size, iy = 750 + (118 - size) / 2
+        const ix = 128 + (W - 256) - 28 - size, iy = 750 + (118 - size) / 2
         ctx.save()
-        ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6
+        rr(ctx, 128, 750, W - 256, 118, 26); ctx.clip()
+        ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 4
         rr(ctx, ix, iy, size, size, r)
         ctx.fillStyle = '#0c79ff'; ctx.fill()
         ctx.restore()
