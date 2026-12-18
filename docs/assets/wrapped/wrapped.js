@@ -220,13 +220,13 @@
       ctx.fillStyle = '#d6b9c1'; ctx.font = `500 30px ${disp}`
       ctx.fillText(label, x, y + 44)
     }
-    stat(128, 868, n(s.activeDays), 'active days')
-    stat(590, 868, n(s.streak), 'day streak')
-    stat(128, 1034, n(s.projects), s.projects === 1 ? 'project' : 'projects')
-    stat(590, 1034, n(s.fourth.value), s.fourth.label)
+    stat(128, 860, n(s.activeDays), 'active days')
+    stat(590, 860, n(s.streak), 'day streak')
+    stat(128, 1026, n(s.projects), s.projects === 1 ? 'project' : 'projects')
+    stat(590, 1026, n(s.fourth.value), s.fourth.label)
 
     // month sparkline
-    const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1253, maxH = 90
+    const bx = 128, bw = W - 256, gap = 16, barW = (bw - gap * 11) / 12, baseY = 1237, maxH = 90
     for (let i = 0; i < 12; i++) {
       const h = Math.max(4, (MONTHS[i] / maxMonth) * maxH)
       ctx.fillStyle = i === s.topMonthIndex ? '#ff8aa3' : 'rgba(255,255,255,0.32)'
@@ -235,18 +235,24 @@
     }
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
-    ctx.fillText('TOP PROJECT', 128, 1353)
+    ctx.fillText('TOP PROJECT', 128, 1329)
     ctx.fillStyle = '#fcf0f3'
     fitSize(s.topProject, 700, 62, W - 256)
-    ctx.fillText(s.topProject, 128, 1423)
+    ctx.fillText(s.topProject, 128, 1399)
     ctx.fillStyle = '#d6b9c1'; ctx.font = `500 32px ${disp}`
-    ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1477)
+    ctx.fillText(`${n(s.topProjectCommits)} commits · ${s.topProjectShare}% of the year`, 128, 1453)
+    ctx.fillStyle = '#fcf0f3'; ctx.font = `700 27px ${disp}`
+    const milestoneWord = '#3 Education'
+    ctx.fillText(milestoneWord, 128, 1491)
+    const milestoneW = ctx.measureText(milestoneWord).width
+    ctx.fillStyle = '#d6b9c1'; ctx.font = `500 27px ${disp}`
+    ctx.fillText(' - App Store Indonesia - September 2026', 128 + milestoneW, 1491)
 
     ctx.fillStyle = '#ff8aa3'; ctx.font = `600 28px ${disp}`
-    ctx.fillText('TOP LANGUAGE', 128, 1581)
+    ctx.fillText('TOP LANGUAGE', 128, 1589)
     ctx.fillStyle = '#fcf0f3'
     fitSize(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 700, 54, W - 256)
-    ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1643)
+    ctx.fillText(`${s.topLanguage} · ${n(s.topLanguageCommits)} commits`, 128, 1651)
 
     ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 2
     ctx.beginPath(); ctx.moveTo(128, 1730); ctx.lineTo(W - 128, 1730); ctx.stroke()
