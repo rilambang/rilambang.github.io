@@ -41,7 +41,7 @@ export const WRAPPED = {
   posts: 24,
   figures: 38,
   siteCommits: 67,
-  siteAsOf: 'rilambang.github.io/wrapped/',
+  siteAsOf: 'rilambang.github.io/wrapped',
   milestone: {
     rank: 3,
     ipadRank: 6,
@@ -206,9 +206,16 @@ function deck({ year, slides, stats, root, isRoot }) {
   </main>
   <footer class="wr__foot">
     <button type="button" class="wr__arrow" data-dir="-1" aria-label="Previous slide"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10.2 2.4L4.6 8l5.6 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span class="wr__count" aria-live="polite"><b id="wr-cur">1</b> / ${slides.length}</span>
+    <div class="wr__foot-mid">
+      <span class="wr__count" aria-live="polite"><b id="wr-cur">1</b> / ${slides.length}</span>
+      <div class="wr__acts">
+        <button type="button" class="wr__act" data-wr-save aria-label="Save this slide as a PNG">Save</button>
+        <button type="button" class="wr__act" data-wr-share aria-label="Share this slide">Share</button>
+      </div>
+    </div>
     <button type="button" class="wr__arrow" data-dir="1" aria-label="Next slide"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.8 2.4L11.4 8l-5.6 5.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </footer>
+  <div class="wr__toast" role="status" aria-live="polite"></div>
 </div>
 <script type="application/json" id="wr-stats">${JSON.stringify(stats).replace(/</g, '\\u003c')}</script>`
 }
@@ -270,6 +277,8 @@ export function wrappedBody(root = '../', isRoot = true) {
     fourth: { value: W.posts, label: 'posts' },
     months: W.months,
     topMonthIndex: 9,
+    hours: W.hours,
+    topHours: [W.peakHour.label ? parseInt(W.peakHour.label, 10) : 17],
     milestone: W.milestone,
     dateLabel: '2026, so far · 18 Dec 2026',
     url: W.siteAsOf,
@@ -454,7 +463,7 @@ export function wrappedBody(root = '../', isRoot = true) {
         <p class="wr-kicker rv">2026, in one card</p>
         <h2 class="wr-title wr-title--sm rv" style="--d:.05s">Take the year with you.</h2>
         <div class="wr-share rv" style="--d:.1s">
-          <canvas id="wr-canvas" class="wr-canvas" width="1080" height="1920" aria-label="Share card: ${n(W.commits)} commits, ${W.projects} projects, ${W.activeDays} active days, ${W.longestStreak}-day streak, top project ${esc(W.ranked[0].name)}, No. 3 in Education in App Store Indonesia in September 2026, top language Swift."></canvas>
+          <canvas id="wr-canvas" class="wr-canvas" width="1080" height="1920" aria-label="Share card: ${n(W.commits)} commits, ${W.projects} projects, ${W.activeDays} active days, ${W.longestStreak}-day streak, top project ${esc(W.ranked[0].name)}, top language Swift."></canvas>
           <div class="wr-share__copy">
             <p class="wr-sub wr-sub--small">A story card for your camera roll or a chat.</p>
             <div class="wr-share__actions wr__no-nav">
@@ -463,7 +472,7 @@ export function wrappedBody(root = '../', isRoot = true) {
               <button type="button" class="wr-btn" id="wr-copy">Copy link</button>
             </div>
             <p class="wr-status" id="wr-status" role="status" aria-live="polite"></p>
-            <noscript><p class="wr-note">${n(W.commits)} commits · ${W.projects} projects · ${W.activeDays} active days · ${W.longestStreak}-day streak · top project ${esc(W.ranked[0].name)} · top language Swift · No. ${W.milestone.rank} in Education (${esc(W.milestone.dateShort)}).</p></noscript>
+            <noscript><p class="wr-note">${n(W.commits)} commits · ${W.projects} projects · ${W.activeDays} active days · ${W.longestStreak}-day streak · top project ${esc(W.ranked[0].name)} · top language Swift.</p></noscript>
           </div>
         </div>
         <p class="wr-note rv" style="--d:.24s">Built from 2026 git history, 5 Jan – 18 Dec. No analytics, no tracking.</p>
@@ -532,6 +541,8 @@ export function wrappedPastBody(year, root = '../../') {
     fourth: { value: Y.repos, label: 'repos' },
     months: Y.months,
     topMonthIndex: Y.topMonthIdx,
+    hours: Y.hours,
+    topHours,
     dateLabel: Y.dateLabel,
     url: Y.url,
   }

@@ -192,11 +192,19 @@ html:not(.js) .wr-canvas { display: none; }
 
 /* footer controls */
 .wr__foot { position: relative; z-index: 6; display: flex; align-items: center; justify-content: space-between; padding: 5px 14px calc(8px + env(safe-area-inset-bottom, 0px)); }
+.wr__foot-mid { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.wr__acts { display: flex; align-items: center; gap: 6px; }
+.wr__act { font: 600 11.5px/1 var(--display); color: var(--wp-lead); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--wp-edge); border-radius: 999px; padding: 7px 11px; cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s; }
+.wr__act:hover { background: rgba(255, 255, 255, 0.14); color: var(--wp-pencil); }
+.wr__act:active { transform: scale(0.96); }
+.wr.is-last .wr__acts { display: none; }
 .wr__arrow { width: 34px; height: 34px; border-radius: 50%; border: 1px solid transparent; background: none; color: var(--wp-lead); display: grid; place-items: center; cursor: pointer; transition: background 0.2s, color 0.2s; }
 .wr__arrow:hover { background: rgba(255, 255, 255, 0.08); color: var(--wp-pencil); }
 .wr__count { font: 500 12px var(--display); color: var(--wp-lead); letter-spacing: 0.02em; }
 .wr__count b { color: var(--wp-pencil); font-weight: 700; }
 .wr button:focus-visible, .wr a:focus-visible { outline: 2px solid var(--wp-ink); outline-offset: 3px; border-radius: 6px; }
+.wr__toast { position: absolute; z-index: 12; left: 50%; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 8px); max-width: calc(100% - 32px); padding: 9px 14px; border-radius: 999px; background: rgba(18, 5, 10, 0.92); border: 1px solid var(--wp-edge); color: var(--wp-pencil); font: 600 12px/1.25 var(--display); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.wr__toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* motion: clearly felt, never busy */
 @media (prefers-reduced-motion: no-preference) {
@@ -228,6 +236,9 @@ html:not(.js) .wr-canvas { display: none; }
   .wr-stats div { padding: 9px 5px; }
   .wr-share { gap: 11px; }
   .wr-canvas { width: 108px; }
+  .wr__foot-mid { gap: 7px; }
+  .wr__acts { gap: 4px; }
+  .wr__act { padding: 6px 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
