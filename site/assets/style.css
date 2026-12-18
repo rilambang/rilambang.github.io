@@ -317,18 +317,3 @@ body::after, html::before, html::after { opacity: 0.35; }
 
 @media (prefers-color-scheme: light) { html { background: #f9eff2; } }
 .work__text > a { display: block; width: fit-content; margin-top: 6px; }
-
-/* ── 2026 Wrapped teaser ── */
-.wrap-teaser { max-width: 1120px; margin: 22px auto 0; padding: 0 var(--gutter); }
-.wrap-teaser__card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; padding: 18px 24px; border-radius: 22px;
-  background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--glass-shadow);
-  -webkit-backdrop-filter: blur(20px) saturate(150%) brightness(0.7); backdrop-filter: blur(20px) saturate(150%) brightness(0.7);
-  text-decoration: none; }
-.wrap-teaser__kicker { margin: 0; font: 600 11.5px var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
-.wrap-teaser__card strong { font: 700 clamp(19px, 2.2vw, 25px)/1.12 var(--display); letter-spacing: -0.03em; }
-.wrap-teaser__card span { flex: 1 1 240px; color: var(--lead); font-size: 15.5px; line-height: 1.4; }
-.wrap-teaser__card em { font: 600 15px var(--display); font-style: normal; color: var(--ink); white-space: nowrap; }
-.wrap-teaser__card:hover strong { color: var(--ink); }
-@media (prefers-color-scheme: light) {
-  .wrap-teaser__card { -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.08); backdrop-filter: blur(20px) saturate(200%) brightness(1.08); }
-}

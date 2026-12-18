@@ -244,7 +244,7 @@
     ctx.textAlign = 'left'
     ctx.fillText('2026, so far · 18 Dec 2026', 128, 1808)
     ctx.textAlign = 'right'
-    ctx.fillText('rilambang.github.io/wrapped', W - 128, 1808)
+    ctx.fillText('NO ANALYTICS · NO TRACKING', W - 128, 1808)
     ctx.textAlign = 'left'
   }
 

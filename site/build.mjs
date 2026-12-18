@@ -139,7 +139,7 @@ const NEWEST = [...POSTS].reverse()
 
 // ── page shell ──────────────────────────────────────────────────────────────────────
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&display=swap'
-const page = ({ title, desc, url, depth, body, type = 'website', ld = '', bare = false, head = '', image = `${SITE}/og.png` }) => {
+const page = ({ title, desc, url, depth, body, type = 'website', ld = '', bare = false, head = '', image = `${SITE}/og.png`, unlisted = false }) => {
   const b = depth ? '../' : './'
   return `<!doctype html>
 <html lang="en">
@@ -149,14 +149,12 @@ const page = ({ title, desc, url, depth, body, type = 'website', ld = '', bare =
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="author" content="${esc(ME.name)}">
-<link rel="canonical" href="${url}">
-<meta name="theme-color" content="#f9eff2" media="(prefers-color-scheme: light)">
+${unlisted ? '' : `<link rel="canonical" href="${url}">\n`}<meta name="theme-color" content="#f9eff2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1f0914" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${url}">
-<meta property="og:image" content="${image}">
+${unlisted ? '' : `<meta property="og:url" content="${url}">\n`}<meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="me" href="https://github.com/rilambang"><link rel="me" href="https://x.com/rilambang">
 <link rel="alternate" type="application/rss+xml" title="Writing" href="${SITE}/feed.xml">
@@ -223,14 +221,6 @@ ${nameSheet('RILAMBANG')}
 </section>
 
 <section class="facts" aria-label="At a glance"><dl>${FACTS.map((f) => `<div><dt>${esc(f.figure)}</dt><dd>${esc(f.label)}</dd></div>`).join('')}</dl></section>
-
-<section class="wrap-teaser" aria-label="2026 Wrapped">
-<a class="wrap-teaser__card" href="wrapped/">
-<p class="wrap-teaser__kicker">2026 Wrapped</p>
-<strong>My year in work, wrapped.</strong>
-<span>${WRAPPED.commits.toLocaleString('en-US')} commits, ${WRAPPED.projects} projects and ${WRAPPED.posts} posts — a story you tap through.</span>
-<em>Open Wrapped →</em>
-</a></section>
 
 <section class="block" id="work"><h2>Work</h2>${WORK.map(work).join('')}</section>
 
@@ -319,9 +309,10 @@ const techflopsPrivacy = page({
 const wrapped = page({
   title: '2026, wrapped — Muhammad Ilham Rilambang',
   desc: `My 2026 in work, wrapped: ${WRAPPED.commits.toLocaleString('en-US')} commits, ${WRAPPED.projects} projects, ${WRAPPED.posts} posts and one very focused October.`,
-  url: `${SITE}/wrapped/`, depth: 1, type: 'article', bare: true,
+  url: `${SITE}/wrapped/`, depth: 1, type: 'article', bare: true, unlisted: true,
   image: `${SITE}/assets/wrapped/og.png`,
   head: `<script>document.documentElement.classList.add('js')</script>
+<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="../assets/wrapped/wrapped.css">`,
   body: wrappedBody(),
 })
@@ -341,7 +332,7 @@ POSTS.forEach((p, i) => fs.writeFileSync(path.join(OUT, 'blog', `${p.slug}.html`
 fs.writeFileSync(path.join(OUT, 'wrapped', 'index.html'), wrapped)
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
-  [`${SITE}/`, `${SITE}/blog/`, `${SITE}/wrapped/`, `${SITE}/techflops/`, `${SITE}/techflops/privacy.html`, ...POSTS.map((p) => `${SITE}/blog/${p.slug}.html`)].map((u) => `<url><loc>${u}</loc></url>`).join('') + '</urlset>\n')
+  [`${SITE}/`, `${SITE}/blog/`, `${SITE}/techflops/`, `${SITE}/techflops/privacy.html`, ...POSTS.map((p) => `${SITE}/blog/${p.slug}.html`)].map((u) => `<url><loc>${u}</loc></url>`).join('') + '</urlset>\n')
 fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(ME.name)}: Writing</title><link>${SITE}/blog/</link><description>Notes on the craft of iOS.</description>` +
   NEWEST.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slug}.html</link><guid>${SITE}/blog/${p.slug}.html</guid><description>${esc(p.summary)}</description></item>`).join('') + '</channel></rss>\n')
 console.log(`${POSTS.length} articles, ${POSTS.reduce((n, p) => n + (p.body.match(/class="fig"/g) || []).length, 0)} figures -> docs/`)

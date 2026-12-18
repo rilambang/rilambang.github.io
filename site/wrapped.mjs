@@ -41,7 +41,6 @@ export const WRAPPED = {
   posts: 24,
   figures: 38,
   siteCommits: 67,
-  siteAsOf: 'rilambang.github.io/wrapped/',
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -102,7 +101,6 @@ export function wrappedBody() {
     topLanguage: W.languages[0].name,
     topLanguageCommits: W.languages[0].commits,
     posts: W.posts,
-    url: W.siteAsOf,
   }
 
   const slides = [
