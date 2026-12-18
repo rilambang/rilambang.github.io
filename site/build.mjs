@@ -1,6 +1,7 @@
 // The whole site, from nothing: posts (markdown) + figures + content -> docs/. No dependencies.
 import fs from 'node:fs'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 import { ME, FACTS, WORK, ROLES, ALSO, REPOS, CERTS, CONTACT } from './content.mjs'
 import { figures } from './figures.mjs'
 import { WRAPPED, wrappedBody } from './wrapped.mjs'
@@ -8,6 +9,9 @@ import { WRAPPED, wrappedBody } from './wrapped.mjs'
 const HERE = import.meta.dirname
 const OUT = path.resolve(HERE, '..', 'docs')
 const SITE = 'https://rilambang.github.io'
+const assetV = (rel) => createHash('sha1').update(fs.readFileSync(path.join(HERE, rel))).digest('hex').slice(0, 8)
+const WRAPPED_CSS = `assets/wrapped/wrapped.css?v=${assetV('assets/wrapped/wrapped.css')}`
+const WRAPPED_JS = `assets/wrapped/wrapped.js?v=${assetV('assets/wrapped/wrapped.js')}`
 const sources = JSON.parse(fs.readFileSync(path.join(HERE, 'sources.json'), 'utf8'))
 // publication order, oldest first; the pager reads in this order, the index newest first
 const ORDER = ['kiosk-and-assessment-apps', 'splitting-an-app-into-local-packages', 'build-time-is-a-dependency-graph-problem',
@@ -171,7 +175,7 @@ ${bare ? '' : `<a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><a href="${b}#work">Work</a><a href="${b}blog/">Writing</a><a href="${b}#path">Path</a><a href="${b}#contact">Contact</a></nav></header>`}
 ${body}
 <script src="${b}assets/site.js" defer></script>${bare ? `
-<script src="${b}assets/wrapped/wrapped.js" defer></script>` : ''}
+<script src="${b}${WRAPPED_JS}" defer></script>` : ''}
 </body>
 </html>
 `
@@ -322,7 +326,7 @@ const wrapped = page({
   url: `${SITE}/wrapped/`, depth: 1, type: 'article', bare: true,
   image: `${SITE}/assets/wrapped/og.png`,
   head: `<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="../assets/wrapped/wrapped.css">`,
+<link rel="stylesheet" href="../${WRAPPED_CSS}">`,
   body: wrappedBody(),
 })
 
