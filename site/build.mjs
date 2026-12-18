@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { ME, FACTS, WORK, ROLES, ALSO, REPOS, CERTS, CONTACT } from './content.mjs'
 import { figures } from './figures.mjs'
+import { WRAPPED, wrappedBody } from './wrapped.mjs'
 
 const HERE = import.meta.dirname
 const OUT = path.resolve(HERE, '..', 'docs')
@@ -138,7 +139,7 @@ const NEWEST = [...POSTS].reverse()
 
 // ── page shell ──────────────────────────────────────────────────────────────────────
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..650;1,8..60,400&display=swap'
-const page = ({ title, desc, url, depth, body, type = 'website', ld = '' }) => {
+const page = ({ title, desc, url, depth, body, type = 'website', ld = '', bare = false, head = '', image = `${SITE}/og.png` }) => {
   const b = depth ? '../' : './'
   return `<!doctype html>
 <html lang="en">
@@ -155,7 +156,7 @@ const page = ({ title, desc, url, depth, body, type = 'website', ld = '' }) => {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/og.png">
+<meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="me" href="https://github.com/rilambang"><link rel="me" href="https://x.com/rilambang">
 <link rel="alternate" type="application/rss+xml" title="Writing" href="${SITE}/feed.xml">
@@ -163,13 +164,14 @@ const page = ({ title, desc, url, depth, body, type = 'website', ld = '' }) => {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${b}assets/style.css">
-${ld}</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+${head}${ld}</head>
+<body${bare ? ' class="wrapped-page"' : ''}>
+${bare ? '' : `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="top__name" href="${b}">${esc(ME.name)}</a>
-<nav aria-label="Main"><a href="${b}#work">Work</a><a href="${b}blog/">Writing</a><a href="${b}#path">Path</a><a href="${b}#contact">Contact</a></nav></header>
+<nav aria-label="Main"><a href="${b}#work">Work</a><a href="${b}blog/">Writing</a><a href="${b}#path">Path</a><a href="${b}#contact">Contact</a></nav></header>`}
 ${body}
-<script src="${b}assets/site.js" defer></script>
+<script src="${b}assets/site.js" defer></script>${bare ? `
+<script src="${b}assets/wrapped/wrapped.js" defer></script>` : ''}
 </body>
 </html>
 `
@@ -221,6 +223,14 @@ ${nameSheet('RILAMBANG')}
 </section>
 
 <section class="facts" aria-label="At a glance"><dl>${FACTS.map((f) => `<div><dt>${esc(f.figure)}</dt><dd>${esc(f.label)}</dd></div>`).join('')}</dl></section>
+
+<section class="wrap-teaser" aria-label="2026 Wrapped">
+<a class="wrap-teaser__card" href="wrapped/">
+<p class="wrap-teaser__kicker">2026 Wrapped</p>
+<strong>My year in work, wrapped.</strong>
+<span>${WRAPPED.commits.toLocaleString('en-US')} commits, ${WRAPPED.projects} projects and ${WRAPPED.posts} posts — a story you tap through.</span>
+<em>Open Wrapped →</em>
+</a></section>
 
 <section class="block" id="work"><h2>Work</h2>${WORK.map(work).join('')}</section>
 
@@ -305,9 +315,21 @@ const techflopsPrivacy = page({
 </article></main>`,
 })
 
+// ── 2026 Wrapped: a Wrapped-style story deck from git history ──────────────────────
+const wrapped = page({
+  title: '2026, wrapped — Muhammad Ilham Rilambang',
+  desc: `My 2026 in work, wrapped: ${WRAPPED.commits.toLocaleString('en-US')} commits, ${WRAPPED.projects} projects, ${WRAPPED.posts} posts and one very focused October.`,
+  url: `${SITE}/wrapped/`, depth: 1, type: 'article', bare: true,
+  image: `${SITE}/assets/wrapped/og.png`,
+  head: `<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../assets/wrapped/wrapped.css">`,
+  body: wrappedBody(),
+})
+
 // ── write ───────────────────────────────────────────────────────────────────────────
 fs.rmSync(OUT, { recursive: true, force: true })
 fs.mkdirSync(path.join(OUT, 'blog'), { recursive: true })
+fs.mkdirSync(path.join(OUT, 'wrapped'), { recursive: true })
 fs.cpSync(path.join(HERE, 'assets'), path.join(OUT, 'assets'), { recursive: true })
 fs.copyFileSync(path.join(HERE, 'assets', 'og.png'), path.join(OUT, 'og.png'))
 fs.writeFileSync(path.join(OUT, 'index.html'), home)
@@ -316,9 +338,10 @@ fs.writeFileSync(path.join(OUT, 'techflops', 'index.html'), techflopsHome)
 fs.writeFileSync(path.join(OUT, 'techflops', 'privacy.html'), techflopsPrivacy)
 fs.writeFileSync(path.join(OUT, 'blog', 'index.html'), index)
 POSTS.forEach((p, i) => fs.writeFileSync(path.join(OUT, 'blog', `${p.slug}.html`), article(p, i)))
+fs.writeFileSync(path.join(OUT, 'wrapped', 'index.html'), wrapped)
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` +
-  [`${SITE}/`, `${SITE}/blog/`, `${SITE}/techflops/`, `${SITE}/techflops/privacy.html`, ...POSTS.map((p) => `${SITE}/blog/${p.slug}.html`)].map((u) => `<url><loc>${u}</loc></url>`).join('') + '</urlset>\n')
+  [`${SITE}/`, `${SITE}/blog/`, `${SITE}/wrapped/`, `${SITE}/techflops/`, `${SITE}/techflops/privacy.html`, ...POSTS.map((p) => `${SITE}/blog/${p.slug}.html`)].map((u) => `<url><loc>${u}</loc></url>`).join('') + '</urlset>\n')
 fs.writeFileSync(path.join(OUT, 'feed.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(ME.name)}: Writing</title><link>${SITE}/blog/</link><description>Notes on the craft of iOS.</description>` +
   NEWEST.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}/blog/${p.slug}.html</link><guid>${SITE}/blog/${p.slug}.html</guid><description>${esc(p.summary)}</description></item>`).join('') + '</channel></rss>\n')
 console.log(`${POSTS.length} articles, ${POSTS.reduce((n, p) => n + (p.body.match(/class="fig"/g) || []).length, 0)} figures -> docs/`)
