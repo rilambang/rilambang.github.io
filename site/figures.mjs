@@ -603,5 +603,95 @@ export const figures = {
     })
     g.text(360, 244, 'Rows come from a file Apple ships, not from memory.', { t: 3.4, a: 'middle', tone: 'mut', sm: true })
   }),
+
+  // ── excluded-is-not-skipped ─────────────────────────────────────────────
+  'lint-same-findings': () => make(270, 'The old and the new configuration both feed a comparison of findings. The findings are the same, so the faster run is accepted.', 'A fast linter and an empty one look alike until you compare the findings.', (g) => {
+    g.box(30, 30, 200, 76, 'Exclude list\nmost of a minute', { t: 0 })
+    g.box(30, 164, 200, 76, 'Include list\nunder half a second', { t: 0.4, tone: 'ink' })
+    g.ln(230, 68, 300, 118, { t: 0.9, d: 0.4, tone: 'mut', head: true })
+    g.ln(230, 202, 300, 152, { t: 1.2, d: 0.4, tone: 'mut', head: true })
+    g.box(300, 95, 180, 80, 'Compare\nthe findings', { t: 1.6 })
+    g.ln(480, 135, 540, 135, { t: 2.1, d: 0.3, tone: 'ink', head: true })
+    g.box(540, 95, 150, 80, 'No difference\nkeep it', { t: 2.4, tone: 'ink' })
+    g.tick(615, 206, { t: 2.9 })
+  }),
+  'lint-list-failures': () => make(280, 'Where a new folder ends up. With an exclude list a new junk folder is walked, which is slow and noisy. With an include list a new source folder is never checked, which is silent.', 'One list fails with noise. The other fails in silence.', (g) => {
+    ;[['Exclude list', 'New junk folder', 'Walked by default\nslow, maybe noisy', ''], ['Include list', 'New source folder', 'Ignored by default\nand nothing says so', 'ink']].forEach(([a, b, c, tone], i) => {
+      const y = 52 + i * 116, t = 0.2 + i * 1.4
+      g.text(30, y - 14, a, { t, cls: 'fade', tone: 'mut', sm: true })
+      g.box(30, y, 230, 76, b, { t: t + 0.2, tone })
+      g.ln(260, y + 38, 400, y + 38, { t: t + 0.5, d: 0.4, tone: 'mut', head: true })
+      g.box(400, y, 290, 76, c, { t: t + 0.9, tone })
+    })
+  }),
+
+  // ── the-backup-that-said-ok ─────────────────────────────────────────────
+  'backup-contexts': () => make(290, 'Three ways to call the same function. A plain call stops at the first failure. A call followed by a fallback carries on to the end. A child process stops, and its parent logs the failure.', 'Same function, three callers. Only the middle one ignores set -e.', (g) => {
+    ;[['run_once', 'stops at the dump', true], ['run_once || log', 'runs every line to the end', false], ['sh "$0" once || log', 'child stops, parent logs', true]].forEach(([a, b, ok], i) => {
+      const y = 24 + i * 86, t = 0.2 + i * 0.9, tone = ok ? '' : 'ink'
+      g.box(30, y, 230, 58, a, { t, tone })
+      g.ln(260, y + 29, 330, y + 29, { t: t + 0.3, d: 0.3, tone: 'mut', head: true })
+      g.box(330, y, 280, 58, b, { t: t + 0.6, tone })
+      ok ? g.tick(655, y + 29, { t: t + 0.9 }) : g.cross(655, y + 29, 10, { t: t + 0.9 })
+    })
+  }),
+  'backup-shelf': () => make(270, 'Seven kept backups over a run of failing nights. After one failure six are good, after four three are good, and after seven none are, while the folder always holds seven files.', 'The folder always holds seven files. Count the filled ones.', (g) => {
+    ;[['Before', 7], ['1 bad night', 6], ['4 bad nights', 3], ['7 bad nights', 0]].forEach(([l, good], i) => {
+      const y = 42 + i * 58, t = 0.2 + i * 0.8
+      g.text(30, y + 5, l, { t, cls: 'fade', tone: good ? '' : 'ink' })
+      for (let n = 0; n < 7; n++) g.bub(200 + n * 44, y, { t: t + 0.25 + n * 0.05, on: n < good })
+      g.text(520, y + 5, `7 files, ${good} good`, { t: t + 0.6, cls: 'fade', tone: good ? 'mut' : 'ink' })
+    })
+  }),
+
+  // ── the-dust-was-for-the-gate ───────────────────────────────────────────
+  'dust-waiver': () => make(240, 'Flat videos go through the motion check. Every 3D video goes around it, through the waiver file, to the same upload queue.', 'When a whole category takes the side door, the front door is wrong.', (g) => {
+    g.box(30, 24, 170, 64, 'Flat videos', { t: 0 })
+    g.ln(200, 56, 275, 56, { t: 0.4, d: 0.3, tone: 'mut', head: true })
+    g.box(275, 24, 180, 64, 'Motion check', { t: 0.7 })
+    g.ln(455, 56, 530, 96, { t: 1.1, d: 0.3, tone: 'mut', head: true })
+    g.box(30, 150, 170, 64, 'All 3D videos', { t: 1.5, tone: 'ink' })
+    g.ln(200, 182, 275, 182, { t: 1.9, d: 0.3, tone: 'ink', head: true })
+    g.box(275, 150, 180, 64, 'Waiver file', { t: 2.2, tone: 'ink', dash: true })
+    g.ln(455, 182, 530, 142, { t: 2.6, d: 0.3, tone: 'ink', head: true })
+    g.box(530, 84, 160, 70, 'Upload queue', { t: 2.9 })
+  }),
+  'dust-who-checks': () => make(290, 'What a script still checks, length, sound and flicker, and what goes back to a person: whether the scene moves well.', 'Facts to the script. Taste to the person.', (g) => {
+    g.text(135, 28, 'the question', { t: 0, a: 'middle', tone: 'mut', sm: true })
+    g.text(575, 28, 'who answers', { t: 0, a: 'middle', tone: 'mut', sm: true })
+    ;['Right length?', 'Has sound?', 'Any flicker?'].forEach((l, i) => {
+      const y = 44 + i * 56
+      g.box(30, y, 210, 44, l, { t: 0.2 + i * 0.3 })
+      g.ln(240, y + 22, 470, 100 + (i - 1) * 14, { t: 0.5 + i * 0.3, d: 0.4, tone: 'mut', head: true })
+    })
+    g.box(470, 64, 210, 72, 'A script', { t: 1.6 })
+    g.box(30, 222, 210, 48, 'Does it move well?', { t: 2, tone: 'ink' })
+    g.ln(240, 246, 470, 246, { t: 2.4, d: 0.4, tone: 'ink', head: true })
+    g.box(470, 212, 210, 64, 'Me, watching it', { t: 2.8, tone: 'ink' })
+  }),
+
+  // ── the-scope-my-test-agreed-with ───────────────────────────────────────
+  'scope-fake-real': () => make(250, 'The same request sent to two servers. The fake one I wrote accepts any scope. The real one checks the scope and answers 401.', 'The fake shared my assumption, so it had nothing to object to.', (g) => {
+    g.box(30, 85, 190, 80, 'My request\nwith the wrong scope', { t: 0 })
+    g.ln(220, 110, 300, 62, { t: 0.5, d: 0.4, tone: 'mut', head: true })
+    g.box(300, 26, 200, 72, 'Fake Google\nwritten by me', { t: 0.9 })
+    g.ln(500, 62, 570, 62, { t: 1.3, d: 0.3, tone: 'mut', head: true })
+    g.box(570, 34, 120, 56, 'accepted', { t: 1.6 })
+    g.ln(220, 140, 300, 188, { t: 2, d: 0.4, tone: 'ink', head: true })
+    g.box(300, 152, 200, 72, 'Real Google\nchecks the scope', { t: 2.4, tone: 'ink' })
+    g.ln(500, 188, 570, 188, { t: 2.8, d: 0.3, tone: 'ink', head: true })
+    g.box(570, 160, 120, 56, '401', { t: 3.1, tone: 'ink' })
+  }),
+  'scope-login-page': () => make(250, 'A response is checked before parsing. If it is CSV it goes on to the import. If it is a login page the run stops and the old data stays.', 'Look at what came back before you parse it.', (g) => {
+    g.box(30, 85, 160, 80, 'Response\nfrom the URL', { t: 0 })
+    g.ln(190, 125, 250, 125, { t: 0.4, d: 0.3, tone: 'mut', head: true })
+    g.box(250, 85, 150, 80, 'Is it CSV?', { t: 0.7 })
+    g.ln(400, 108, 480, 62, { t: 1.2, d: 0.4, tone: 'mut', head: true })
+    g.text(428, 72, 'yes', { t: 1.2, a: 'middle', tone: 'mut', sm: true })
+    g.box(480, 26, 210, 72, 'Parse and import', { t: 1.6 })
+    g.ln(400, 142, 480, 188, { t: 2, d: 0.4, tone: 'ink', head: true })
+    g.text(424, 190, 'no', { t: 2, a: 'middle', tone: 'ink', sm: true })
+    g.box(480, 152, 210, 72, 'Stop the run\nold data stays', { t: 2.4, tone: 'ink' })
+  }),
 }
 export { W }

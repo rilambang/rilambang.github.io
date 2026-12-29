@@ -21,7 +21,8 @@ const ORDER = ['kiosk-and-assessment-apps', 'splitting-an-app-into-local-package
   'exam-mode-one-screen-earlier', 'what-a-year-of-ai-native-ios-still-cant-prove', 'an-audit-week-on-a-shipping-ios-app',
   'one-sign-in-across-app-and-web', 'every-way-out-of-an-exam', 'the-release-that-only-changed-its-words',
   'let-the-pipeline-say-it-out-loud', 'one-phone-two-names', 'the-sheet-that-measured-itself',
-  'a-view-that-ignores-taps-ignores-scrolls', 'half-a-day-to-build-a-week-to-listen']
+  'a-view-that-ignores-taps-ignores-scrolls', 'half-a-day-to-build-a-week-to-listen',
+  'excluded-is-not-skipped', 'the-backup-that-said-ok', 'the-dust-was-for-the-gate', 'the-scope-my-test-agreed-with']
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -50,6 +51,10 @@ const MOTION = {
   'drag-to-end': { loop: true, w: 1080, h: 720, alt: 'Two boxes, touches off and on, look the same in a screenshot. Dragging to the end brings the last line in only where touches are on.', cap: 'A picture can\'t tell them apart. A drag can.' },
   parity: { loop: true, w: 1080, h: 720, alt: 'Two columns of rows, the sheet and the app, are hashed against each other. Every pair matches, and the difference counters stay at zero.', cap: 'Two copies, one hash each. The zero is the whole point.' },
   payload: { loop: true, w: 1080, h: 720, alt: 'A page carrying a 2.3 MB snapshot of every row collapses to a 13 KB page of totals, and the clock falls from 75 seconds to 0.26.', cap: 'Same numbers. The rows stop travelling.' },
+  'excluded-walk': { loop: true, alt: 'Two linter runs side by side. With build excluded, the linter checks App and Tests and then still walks every file in build. With only App and Tests included, it stops after those two and is done.', cap: 'Excluded from the report, not from the walk. (Schematic.)' },
+  'backup-or': { loop: true, alt: 'The same failed dump in two scripts. Called as run_once or log, the failure passes through check and delete, logs backup ok, and an empty file replaces a good backup. Called as a child process, it goes straight to the log as FAIL dump and all seven backups stay.', cap: 'Above, the failure walks on through every step. Below, it goes straight to the log.' },
+  'gate-dust': { loop: true, alt: 'A still scene fails a motion check. Dust is added to the scene, the marker on the check slides from fail to pass, and the explanation stays exactly as it was.', cap: 'The score moved. The explanation didn\'t. (Schematic.)' },
+  'scope-export': { loop: true, alt: 'Two tokens ask the same CSV export address for a private sheet. The one with spreadsheets.readonly is sent back with a 401. The one with drive.readonly gets the CSV, and the import fills with rows.', cap: 'Same sheet, same account. The address decides which scope it takes.' },
 }
 
 // Post screenshots: the running product, cropped to the part the text talks about and
